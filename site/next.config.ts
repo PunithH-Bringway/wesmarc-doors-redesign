@@ -24,13 +24,26 @@ export function oldSiteRedirects(csv: string) {
     });
 }
 
+// Set only by the GitHub Pages workflow: a plain static export under /<repo>/, for sharing previews.
+// shortcut: the preview has no redirects and no image resizing; the real launch runs `next build` on a Node host.
+const pagesBase = process.env.PAGES_BASE_PATH;
+
 const nextConfig: NextConfig = {
   trailingSlash: true,   // match the old site, so all 231 /blogs/<slug>/ URLs stay byte-identical
-  cacheComponents: true,
-  partialPrefetching: true,
-  async redirects() {
-    return oldSiteRedirects(readFileSync(path.join(process.cwd(), "..", "docs", "redirect-map.csv"), "utf8"));
-  },
+  ...(pagesBase
+    ? {
+        output: "export",
+        basePath: pagesBase,
+        images: { unoptimized: true },
+        env: { NEXT_PUBLIC_BASE_PATH: pagesBase },
+      }
+    : {
+        cacheComponents: true,
+        partialPrefetching: true,
+        async redirects() {
+          return oldSiteRedirects(readFileSync(path.join(process.cwd(), "..", "docs", "redirect-map.csv"), "utf8"));
+        },
+      }),
 };
 
 export default nextConfig;

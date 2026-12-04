@@ -4,8 +4,10 @@ import type { CSSProperties } from "react";
 import DoorTabs from "@/components/DoorTabs";
 import Motion from "@/components/Motion";
 import WallSlider from "@/components/WallSlider";
+import { asset } from "@/lib/asset";
 import "./home.css";
 
+const IMG = asset("/img/home");
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
 const STATS = [
@@ -40,7 +42,7 @@ export default function Home() {
         <h1 className="name" aria-label="Wesmarc Super Doors">
           <span aria-hidden="true">WES</span>
           <span className="doorway shutter" aria-hidden="true">
-            <Image src="/img/home/hero-door.jpg" width={360} height={1000} alt="" preload sizes="(max-width: 760px) 34vw, 8vw" />
+            <Image src={`${IMG}/hero-door.jpg`} width={360} height={1000} alt="" preload sizes="(max-width: 760px) 34vw, 8vw" />
           </span>
           <span aria-hidden="true">MARC</span>
         </h1>
@@ -59,7 +61,7 @@ export default function Home() {
               <p className="rise" style={d(160)}>A frame that wraps the full thickness of your wall.</p>
             </div>
           </div>
-          <Image className="pano" data-drift src="/img/home/pano-tall.jpg" width={1158} height={560} sizes="100vw"
+          <Image className="pano" data-drift src={`${IMG}/pano-tall.jpg`} width={1158} height={560} sizes="100vw"
             alt="Two super-tall walnut doors in their wall-wrap frames, set in a white hallway" />
         </section>
 
@@ -68,7 +70,7 @@ export default function Home() {
         <section className="eng wrap" id="engineering" aria-labelledby="eng-h">
           <div className="grid">
             <figure className="rise">
-              <Image src="/img/home/rebate-macro.webp" width={1000} height={1250} sizes="(max-width: 760px) 100vw, 50vw"
+              <Image src={`${IMG}/rebate-macro.webp`} width={1000} height={1250} sizes="(max-width: 760px) 100vw, 50vw"
                 alt="Close-up of the door's free edge: the rebate lip steps over the leaf body" />
               <figcaption>The rebate, rendered from the door&apos;s own dimensions.</figcaption>
             </figure>
@@ -105,7 +107,7 @@ export default function Home() {
               </dl>
             </div>
             <div className="ph">
-              <Image className="rise" src="/img/home/hw-Security-bolts.jpg" width={466} height={800} sizes="(max-width: 760px) 60vw, 30vw"
+              <Image className="rise" src={`${IMG}/hw-Security-bolts.jpg`} width={466} height={800} sizes="(max-width: 760px) 60vw, 30vw"
                 alt="Security locking bolts on the edge of a door leaf" />
             </div>
           </div>
@@ -117,7 +119,7 @@ export default function Home() {
             {PROJECTS.map((p, k) => (
               <figure key={p.cls} className={`${p.cls} rise`} style={d(k * 80)}>
                 <div className="ph">
-                  <Image src={`/img/home/${p.img}`} width={900} height={1041} alt={p.alt}
+                  <Image src={`${IMG}/${p.img}`} width={900} height={1041} alt={p.alt}
                     sizes={k === 0 ? "(max-width: 760px) 100vw, 58vw" : "(max-width: 760px) 100vw, 33vw"} />
                 </div>
                 <figcaption><b>{p.t}</b><span>{p.s}</span></figcaption>

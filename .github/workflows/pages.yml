@@ -1,9 +1,11 @@
-name: Publish mockups
+name: Publish site preview
 
+# Builds site/ as a static export under /<repo>/ and publishes it with the mockups at /mockups/.
+# A preview only: no redirects and no image resizing (see site/next.config.ts).
 on:
   push:
     branches: [main]
-    paths: ["design/mockups/**", ".github/workflows/pages.yml"]
+    paths: ["site/**", "design/mockups/**", "docs/redirect-map.csv", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -23,9 +25,22 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Build static export
+        working-directory: site
+        env:
+          PAGES_BASE_PATH: /${{ github.event.repository.name }}
+        run: |
+          npm ci
+          npm run build
+          cp -R ../design/mockups out/mockups
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: design/mockups
+          path: site/out
       - id: deploy
         uses: actions/deploy-pages@v4

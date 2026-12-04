@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { asset } from "@/lib/asset";
 
 const N = 60; // frames rendered in Blender by motion/blender/door_system.py rebate_section()
-const src = (k: number) => `/img/entrance/rebate/${String(k).padStart(2, "0")}.webp`;
+const src = (k: number) => asset(`/img/entrance/rebate/${String(k).padStart(2, "0")}.webp`);
 const STEPS = [
   { t: "The leaf seats into a step in the frame on three sides.", d: "A flat door meets its frame on one face. A rebated door overlaps it, so light, sound and draughts have no straight path through." },
   { t: "The seal closes the last gap.", d: "A co-extruded acoustic seal runs right around the rebate and compresses as the door shuts." },

@@ -5,6 +5,7 @@ import type { CSSProperties } from "react";
 import FinishPicker from "@/components/FinishPicker";
 import Motion from "@/components/Motion";
 import RebateScene from "@/components/RebateScene";
+import { asset } from "@/lib/asset";
 import "../../entrance.css";
 
 export const metadata: Metadata = {
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
-const IMG = "/img/entrance";
+const IMG = asset("/img/entrance");
 
 const CLOSE_UPS = [
   { cls: "c1", img: "hw-Mortise-lock.jpg", alt: "Mortise lock and euro cylinder in the edge of an oak door", t: <>Mortise lock to EN&nbsp;12209</>, s: "Brass euro cylinder, six pins, five keys." },
