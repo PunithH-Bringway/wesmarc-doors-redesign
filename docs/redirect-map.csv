@@ -1,0 +1,59 @@
+old_path,new_path,status,note
+/,/,200,homepage
+/products/,/doors/,301,collection overview
+/collection/,/doors/,301,
+/products-demo/,/doors/,301,demo page; remove
+/rebated-doors/,/engineering/#rebated,301,
+/super-tall-doors/,/doors/super-tall/,301,
+/features/,/engineering/,301,merged
+/technology/,/engineering/,301,merged
+/hardware/,/engineering/#hardware,301,merged
+/wall-wrap/,/frame/,301,
+/veneers/,/finishes/,301,
+/veneers,/finishes/,301,no-slash variant also live
+/installation/,/professionals/installation/,301,
+/installation-old/,/professionals/installation/,301,legacy
+/delivery-installation-the-final-step/,/how-we-work/#install,301,process step 9
+/door-manufacturing-made-for-you/,/how-we-work/#manufacture,301,process step 8
+/final-site-survey-before-manufacturing/,/how-we-work/#final-survey,301,process step 7
+/quotation-acceptance-financial-approval/,/how-we-work/#quotation,301,process step 6
+/order-confirmation-locking-it-in/,/how-we-work/#order,301,process step 5
+/dimension-design-freeze-finalizing-the-look/,/how-we-work/#design-freeze,301,process step 4
+/site-survey-on-site-assessment/,/how-we-work/#site-survey,301,process step 3
+/visit-our-experience-centers-exploring-options/,/how-we-work/#visit,301,process step 2
+/initial-inquiry-contact-getting-started/,/how-we-work/#enquire,301,process step 1
+/application/,/projects/,301,
+/application-old/,/projects/,301,legacy
+/gallery/,/projects/,301,
+/factory/,/about/#megafactory,301,
+/events/,/about/#events,301,
+/exhibitions/,/about/#events,301,
+/studio/,/studios/,301,
+/wesmarcdoors360/,/studios/#tours,301,360 tours kept as embeds
+/store-locator/,/partners/,301,
+/partners/,/partners/,200,
+/partners/hyderabad/,/partners/?city=hyderabad,301,
+/partners/chennai/,/partners/?city=chennai,301,
+/partners/bangalore/,/partners/?city=bengaluru,301,
+/partners/pune/,/partners/?city=pune,301,
+/partners/coimbatore/,/partners/?city=coimbatore,301,
+/partners/tamilnadu/,/partners/?state=tamil-nadu,301,
+/partners/andhrapradesh/,/partners/?state=andhra-pradesh,301,
+/partners/mangalore/,/partners/?city=mangalore,301,
+/partners/punjab/,/partners/?state=punjab,301,
+/downloads/,/professionals/#downloads,301,
+/training-academy/,/professionals/academy/,301,
+/training-academy-old/,/professionals/academy/,301,legacy
+/inspiration/,/blogs/,301,folded into journal
+/tips-and-tricks/,/care/,301,door care guide
+/buying-guide/,/blogs/,301,check content before launch
+/about/,/about/,200,
+/careers/,/careers/,200,
+/contact/,/contact/,200,
+/privacy-policy/,/privacy-policy/,200,
+/terms-of-service/,/terms/,301,
+/hometest/,/,301,test page; remove
+/404-2/,/,301,stray page; remove
+/blogs/,/blogs/,200,journal index keeps URL
+/blogs/page/:n/,/blogs/page/:n/,200,pagination keeps URL
+/blogs/:slug/,/blogs/:slug/,200,all 231 posts keep their slugs; no redirects needed

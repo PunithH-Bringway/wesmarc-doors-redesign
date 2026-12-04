@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The Entrance · Wesmarc Super Doors</title>
+<meta name="description" content="The Wesmarc entrance door: a 45 mm rebated leaf with five locking points, in a frame that wraps your wall.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero-oak.jpg">
+<style>
+:root{
+  --bg:#f0efec; --surface:#e3e2de; --ink:#17130f; --muted:#5c544b;
+  --accent:#b5121b; --accent-ink:#fff;
+  --walnut:#2a1e16; --walnut-ink:#f0efec; --walnut-muted:#cbbfb3;
+  --white:#fff;
+  --veneer:#b48a5a;
+  --display:"Bodoni Moda",Didot,Georgia,serif;
+  --text:"Jost",Futura,system-ui,sans-serif;
+  --step-small:clamp(.875rem,.85rem + .1vw,.9375rem);
+  --step-body:clamp(1.0625rem,1rem + .25vw,1.1875rem);
+  --step-lead:clamp(1.25rem,1.1rem + .7vw,1.625rem);
+  --step-head:clamp(2.25rem,1.4rem + 3.4vw,4.5rem);
+  --step-mega:clamp(4.5rem,2rem + 10vw,12rem);
+  --m:clamp(16px,2.2vw,32px);
+  --gap:clamp(120px,13vw,200px);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 var(--step-body)/1.6 var(--text);letter-spacing:.01em;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:500;letter-spacing:-.02em;line-height:.95}
+h2{font-size:var(--step-head)}
+.wrap{padding-inline:var(--m)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(12px,1.6vw,24px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font:500 var(--step-body)/1 var(--text);transition:background .25s,transform .25s var(--ease)}
+.btn:hover{background:#8f0e15}.btn:active{transform:scale(.97)}
+.link{text-decoration:underline;text-underline-offset:.28em;text-decoration-thickness:1px;transition:color .2s}
+.link:hover{color:var(--accent)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* nav */
+.nav{position:absolute;inset:0 0 auto 0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:24px var(--m)}
+.nav .mark{font-family:var(--display);font-size:20px;text-decoration:none}
+.nav ul{display:flex;gap:clamp(16px,3vw,44px);list-style:none}
+.nav ul a{text-decoration:none;font-size:var(--step-small)}
+.nav ul a[aria-current]{text-decoration:underline;text-underline-offset:.3em}
+
+/* hero: name left, the door right, full height */
+.hero{min-height:100svh;display:grid;grid-template-columns:1fr 1fr}
+.hero .txt{display:flex;flex-direction:column;justify-content:flex-end;padding:120px var(--m) clamp(40px,6vw,80px)}
+.hero h1{font-size:var(--step-mega);letter-spacing:-.045em;line-height:.85}
+.hero p{margin-top:36px;font-size:var(--step-lead);line-height:1.35;max-width:24ch}
+.hero .acts{margin-top:40px;display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.hero figure{position:relative;overflow:hidden;background:var(--surface)}
+.hero figure img{width:100%;height:100%;object-fit:cover;object-position:8% 50%}
+.hero figcaption{position:absolute;left:24px;bottom:20px;font-size:var(--step-small);background:var(--bg);padding:6px 12px}
+
+/* statement */
+.stmt{padding-block:var(--gap)}
+.stmt p{grid-column:3/11;font:500 clamp(1.5rem,1rem + 1.6vw,2.25rem)/1.25 var(--display);letter-spacing:-.01em}
+
+/* pinned rebate scene */
+.scene{height:260vh;background:var(--white)}
+.scene .stage{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:5fr 7fr;align-items:center;padding:0 var(--m);gap:clamp(24px,4vw,64px);overflow:hidden}
+.scene h2{font-size:clamp(2.5rem,1.4rem + 4vw,5.5rem)}
+.scene ol{list-style:none;margin-top:48px;display:grid}
+.scene li{grid-area:1/1;font-size:var(--step-lead);line-height:1.35;max-width:26ch;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .5s var(--ease),transform .5s var(--ease),visibility 0s .5s}
+.scene li.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.scene li span{display:block;font-size:var(--step-body);color:var(--muted);margin-top:12px;max-width:34ch}
+.scene .bar{margin-top:40px;width:min(260px,60%);height:4px;background:var(--surface)}
+.scene .bar i{display:block;height:100%;width:0;background:var(--ink)}
+.scene #reb{width:100%;height:auto;max-height:78svh;object-fit:contain}
+
+/* five points + finish: the live door */
+.five{padding-block:var(--gap);transition:background .6s var(--ease)}
+.five .grid{align-items:center}
+.five .door{grid-column:1/6;display:flex;justify-content:center}
+.five .door svg{height:min(78svh,720px);width:auto}
+.five .side{grid-column:7/13}
+.five h2{max-width:12ch}
+.five .lead{margin-top:28px;max-width:38ch}
+.points{list-style:none;margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:10px 28px}
+.points li{font-size:var(--step-body);display:flex;gap:12px;align-items:baseline}
+.points li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent);flex:none;transform:translateY(-1px)}
+.points li{align-items:center}
+.fin{margin-top:56px}
+.fin h3{font:500 var(--step-lead)/1.2 var(--text);letter-spacing:0}
+.sw{display:flex;gap:14px;list-style:none;margin-top:20px;flex-wrap:wrap}
+.sw button{width:52px;height:52px;border-radius:50%;border:2px solid transparent;outline-offset:4px;cursor:pointer;transition:transform .2s var(--ease)}
+.sw button:hover{transform:scale(1.08)}
+.sw button[aria-pressed=true]{border-color:var(--ink);transform:scale(1.08)}
+.fin output{display:block;margin-top:16px;font-size:var(--step-body)}
+
+/* close-ups: two big, two small */
+.close{padding-bottom:var(--gap)}
+.close h2{grid-column:1/8;margin-bottom:56px}
+.close figure{margin:0}
+.close img{width:100%;object-fit:cover}
+.close figcaption{margin-top:12px;font-size:var(--step-body)}
+.close figcaption span{display:block;color:var(--muted)}
+.c1{grid-column:1/7}.c1 img{aspect-ratio:4/5}
+.c2{grid-column:8/13;margin-top:18vh}.c2 img{aspect-ratio:3/4}
+.c3{grid-column:2/6;margin-top:12vh}.c3 img{aspect-ratio:1}
+.c4{grid-column:8/12;margin-top:4vh}.c4 img{aspect-ratio:4/5}
+
+/* configurations: architectural elevations on one baseline */
+.conf{background:var(--surface);padding:var(--gap) var(--m)}
+.conf h2{max-width:14ch}
+.conf .intro{margin-top:24px;max-width:46ch}
+.elev{margin-top:72px;display:grid;grid-template-columns:220fr 360fr 320fr;gap:clamp(20px,4vw,64px);align-items:end}
+.elev figure{margin:0}
+.elev svg{width:100%;height:auto;display:block}
+.elev figcaption{margin-top:20px}
+.elev figcaption b{display:block;font:500 var(--step-lead)/1.3 var(--text);letter-spacing:0}
+.elev figcaption span{color:var(--muted)}
+.hts{margin-top:56px;max-width:60ch}
+
+/* dark chapter */
+.dark{background:var(--walnut);color:var(--walnut-ink);display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;padding:var(--gap) var(--m);align-items:end}
+.dark figure{grid-column:1/7;margin:0}
+.dark img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 30%;max-height:88svh}
+.dark figcaption{margin-top:14px;font-size:var(--step-small);color:var(--walnut-muted)}
+.dark .t{grid-column:7/13;padding-bottom:40px}
+.dark h2{font-size:clamp(2.5rem,1.4rem + 4vw,5.5rem)}
+.dark p{margin-top:28px;max-width:34ch}
+
+/* compare */
+.cmp{padding-block:var(--gap)}
+.cmp h2{grid-column:1/7}
+.cmp .rows{margin-top:0}
+.cmp .cols{grid-column:1/-1;margin-top:64px;display:grid;grid-template-columns:3fr 4fr 4fr;column-gap:24px}
+.cmp .hd{padding-bottom:28px}
+.cmp .hn{font:500 var(--step-head)/1 var(--display);letter-spacing:-.02em}
+.cmp .hs{color:var(--muted);margin-top:12px}
+.cmp dt,.cmp dd{padding:18px 0;font-size:var(--step-lead);line-height:1.35}
+.cmp dt{font-size:var(--step-body)}
+.cmp dt{color:var(--muted)}
+.cmp .r > *{border-top:0;padding-block:22px}
+.cmp .r{display:contents}
+
+
+/* visit */
+.visit{background:var(--white);padding:var(--gap) var(--m)}
+.visit .grid{align-items:start}
+.visit h2{grid-column:1/7;font-size:clamp(2.75rem,1.6rem + 4.4vw,6rem)}
+.visit .lead{grid-column:1/6;margin-top:28px;font-size:var(--step-lead);line-height:1.35}
+.visit .lead + .btn{margin-top:36px}
+.visit .act{grid-column:1/6}
+.cities{grid-column:7/13;grid-row:1/4;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:40px 32px}
+.cities b{display:block;font:500 var(--step-lead)/1.3 var(--text);margin-bottom:6px}
+.cities span{color:var(--muted)}
+
+footer{background:var(--walnut);color:var(--walnut-ink);padding:64px var(--m) 0;overflow:hidden}
+footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;font-size:var(--step-small);color:var(--walnut-muted)}
+footer .row a{text-decoration:none}footer .row a:hover{text-decoration:underline}
+footer .big{font:500 28vw/.8 var(--display);letter-spacing:-.05em;white-space:nowrap;transform:translateY(22%);margin-top:40px;margin-left:-.04em}
+
+/* motion */
+.rise{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0ms)}
+.rise.in{opacity:1;transform:none}
+.shutter{clip-path:inset(0 0 0 100%)}
+.shutter img{transform:scale(1.12)}
+.loaded .shutter{clip-path:inset(0);transition:clip-path 1.2s var(--ease) .15s}
+.loaded .shutter img{transform:none;transition:transform 1.8s var(--ease) .15s}
+.no-js .rise{opacity:1;transform:none}.no-js .shutter{clip-path:none}.no-js .shutter img{transform:none}
+.no-js .scene{height:auto}.no-js .scene .stage{position:static;height:auto;padding-block:var(--gap)}
+.no-js .scene li{opacity:1;visibility:visible;transform:none;grid-area:auto;margin-bottom:24px}
+@media (prefers-reduced-motion:reduce){
+  .rise{opacity:1;transform:none;transition:none}
+  .shutter{clip-path:none!important}.shutter img{transform:none!important}
+  .scene{height:auto}.scene .stage{position:static;height:auto;padding-block:var(--gap)}
+  .scene li{opacity:1;visibility:visible;transform:none;grid-area:auto;margin-bottom:24px}.scene .bar{display:none}
+  .five{transition:none}
+}
+
+@media (max-width:760px){
+  .nav ul li:not(:last-child){display:none}
+  .hero{grid-template-columns:1fr;grid-template-rows:auto 56svh}
+  .hero .txt{padding:96px var(--m) 32px;justify-content:flex-start}
+  .hero h1{font-size:19vw}
+  .hero .acts .btn{width:100%}
+  .stmt p{grid-column:1/-1;font-size:1.5rem}
+  .scene{height:240vh}
+  .scene .stage{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:16px}
+  .scene h2{font-size:11vw}.scene ol{margin-top:20px}.scene li{font-size:1.125rem}
+  .scene #reb{max-height:40svh}
+  .five .door,.five .side{grid-column:1/-1}.five .door svg{height:56svh}.five .side{margin-top:48px}
+  .points{grid-template-columns:1fr}
+  .close h2{grid-column:1/-1}
+  .c1,.c2,.c3,.c4{grid-column:1/-1;margin-top:56px}.c1{margin-top:0}.c2{width:84%;margin-left:auto}.c3{width:70%}
+  .elev{gap:12px}.elev figcaption b{font-size:1rem}.elev figcaption span{font-size:.875rem;display:block;line-height:1.4}
+  .dark figure,.dark .t{grid-column:1/-1}.dark .t{padding:40px 0 0}
+  .cmp h2{grid-column:1/-1}.cmp .cols{grid-template-columns:1fr 1fr 1fr;font-size:.95rem}
+  .cmp .hn{font-size:2rem}.cmp .hs{font-size:.9375rem}
+  .cmp .hds{grid-template-columns:1fr 1fr}.cmp .hds > .hd:first-child{display:none}
+  .cmp .rows{grid-template-columns:1fr 1fr}
+  .cmp .r > *:first-child{grid-column:1/-1;padding:16px 16px 0;background:transparent!important;font-size:.875rem}
+  .cmp .r > dd{padding:4px 16px 16px}
+  .visit h2,.visit .lead,.visit .act,.cities{grid-column:1/-1;grid-row:auto}.cities{margin-top:56px;grid-template-columns:1fr}
+  .visit .btn{width:100%}
+  footer .big{font-size:34vw}
+}
+</style>
+</head>
+<body class="no-js">
+<script>document.body.classList.replace('no-js','js')</script>
+
+<header class="hero">
+  <nav class="nav" aria-label="Main">
+    <a class="mark" href="../home/index.html">Wesmarc</a>
+    <ul>
+      <li><a href="#" aria-current="page">Doors</a></li>
+      <li><a href="#">Engineering</a></li>
+      <li><a href="#">Frames</a></li>
+      <li><a href="#">Studios</a></li>
+      <li><a href="#visit">Enquire</a></li>
+    </ul>
+  </nav>
+  <div class="txt">
+    <h1 class="rise in">The Entrance</h1>
+    <p class="rise hero-in" style="--d:300ms">Our front door. A 45&nbsp;mm rebated leaf with five locking points, made to fit your wall.</p>
+    <div class="acts rise hero-in" style="--d:450ms">
+      <a class="btn" href="#visit">Book a private viewing</a>
+      <a class="link" href="#close">See the details</a>
+    </div>
+  </div>
+  <figure class="shutter">
+    <img src="img/hero-oak.jpg" width="1158" height="1340" alt="A Wesmarc door in Natural Oak, in a bright room with a garden window" fetchpriority="high">
+    <figcaption>Natural Oak, single leaf</figcaption>
+  </figure>
+</header>
+
+<main>
+<section class="stmt wrap" aria-labelledby="stmt-h">
+  <h2 id="stmt-h" class="sr">Why it is different</h2>
+  <div class="grid"><p class="rise">A front door should close like a strongroom and look like a piece of furniture. We built one that does both, and hung it in a frame that finishes the wall around it.</p></div>
+</section>
+
+<section class="scene" id="rebate" aria-labelledby="reb-h">
+  <div class="stage">
+    <div>
+      <h2 id="reb-h">It closes into itself.</h2>
+      <ol aria-live="polite">
+        <li class="on">The leaf seats into a step in the frame on three sides.<span>A flat door meets its frame on one face. A rebated door overlaps it, so light, sound and draughts have no straight path through.</span></li>
+        <li>The seal closes the last gap.<span>A co-extruded acoustic seal runs right around the rebate and compresses as the door shuts.</span></li>
+        <li>Five bolts throw into steel.<span>A 21&nbsp;mm double-throw deadbolt and four more locking points engage a rounded striker backed by 2&nbsp;mm steel plate.</span></li>
+      </ol>
+      <div class="bar" aria-hidden="true"><i></i></div>
+    </div>
+    <img id="reb" src="img/rebate/59.webp" width="1600" height="1200" alt="Plan section through the lock: the door leaf swings into the rebated wall-wrap frame, the seal compresses, and the deadbolt throws into the jamb">
+  </div>
+</section>
+
+<section class="five" id="five" aria-labelledby="five-h">
+  <div class="grid wrap">
+    <div class="door rise">
+      <svg id="elev" viewBox="0 0 300 660" role="img" aria-label="Front elevation of the entrance door in Natural Oak, with its five locking points marked">
+        <rect x="0" y="0" width="300" height="660" fill="var(--veneer)" opacity=".55"/>
+        <rect x="22" y="22" width="256" height="638" fill="var(--veneer)"/>
+        <rect x="236" y="320" width="34" height="8" rx="4" fill="#9aa0a6"/>
+        <rect x="246" y="340" width="10" height="16" rx="3" fill="#6b7076"/>
+        <g fill="#b5121b">
+          <circle cx="274" cy="110" r="7"/><circle cx="274" cy="230" r="7"/><circle cx="274" cy="335" r="7"/>
+          <circle cx="274" cy="450" r="7"/><circle cx="274" cy="570" r="7"/>
+        </g>
+      </svg>
+    </div>
+    <div class="side">
+      <h2 id="five-h" class="rise">Five points of contact.</h2>
+      <p class="lead rise" style="--d:80ms">The Premium entrance door locks along its whole height, not at one handle. Weight is spread from top to bottom, so the leaf cannot be levered at a corner.</p>
+      <ul class="points rise" style="--d:160ms">
+        <li>Top bolt into the head</li>
+        <li>Upper hook bolt</li>
+        <li>21 mm double-throw deadbolt</li>
+        <li>Lower hook bolt</li>
+        <li>Floor bolt</li>
+      </ul>
+      <div class="fin">
+        <h3 id="fin-h">See it in your finish.</h3>
+        <ul class="sw" aria-labelledby="fin-h">
+          <li><button aria-pressed="true"  data-c="#b48a5a" data-g="#ece3d6" data-n="Natural Oak" style="background:#b48a5a" aria-label="Natural Oak"></button></li>
+          <li><button aria-pressed="false" data-c="#e2dbcf" data-g="#f3f1ec" data-n="White Ash" style="background:#e2dbcf" aria-label="White Ash"></button></li>
+          <li><button aria-pressed="false" data-c="#c49a6c" data-g="#efe5d8" data-n="Natural Eucalyptus" style="background:#c49a6c" aria-label="Natural Eucalyptus"></button></li>
+          <li><button aria-pressed="false" data-c="#7a5136" data-g="#e7ddd2" data-n="Natural Walnut" style="background:#7a5136" aria-label="Natural Walnut"></button></li>
+          <li><button aria-pressed="false" data-c="#5a3b28" data-g="#e4dad0" data-n="Stained Walnut" style="background:#5a3b28" aria-label="Stained Walnut"></button></li>
+          <li><button aria-pressed="false" data-c="#4a3a2c" data-g="#e2ddd6" data-n="Dark Oak" style="background:#4a3a2c" aria-label="Dark Oak"></button></li>
+        </ul>
+        <output id="fin-out" aria-live="polite">Natural Oak. CPL veneer, matched on all four edges.</output>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="close wrap" id="close" aria-labelledby="close-h">
+  <div class="grid">
+    <h2 id="close-h" class="rise">The parts you touch.</h2>
+    <figure class="c1 rise"><img src="img/hw-Mortise-lock.jpg" width="466" height="800" loading="lazy" alt="Mortise lock and euro cylinder in the edge of an oak door"><figcaption>Mortise lock to EN&nbsp;12209<span>Brass euro cylinder, six pins, five keys.</span></figcaption></figure>
+    <figure class="c2 rise"><img src="img/hw-Security-bolts.jpg" width="466" height="800" loading="lazy" alt="Security locking bolts along the edge of the door leaf"><figcaption>Security bolts<span>Hidden in the edge, thrown with one turn of the key.</span></figcaption></figure>
+    <figure class="c3 rise"><img src="img/hw-Striker-plate.jpg" width="466" height="800" loading="lazy" alt="Rounded steel striker plate in the frame"><figcaption>Rounded striker<span>1.5&nbsp;mm stainless steel over 2&nbsp;mm steel plate.</span></figcaption></figure>
+    <figure class="c4 rise"><img src="img/hw-Acoustic-seal.jpg" width="466" height="800" loading="lazy" alt="Acoustic seal set into the frame rebate"><figcaption>Acoustic seal<span>Co-extruded, all the way around.</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="conf" aria-labelledby="conf-h">
+  <h2 id="conf-h" class="rise">Single, double or offset.</h2>
+  <p class="intro rise" style="--d:80ms">Three ways to hang it, drawn here to the same scale. Every one is made to your opening, in heights from 1975 to 2400&nbsp;mm.</p>
+  <div class="elev">
+    <figure class="rise">
+      <svg viewBox="0 0 220 420" aria-hidden="true"><rect x="0" y="0" width="220" height="420" fill="#cdbfae"/><rect x="14" y="14" width="192" height="406" fill="var(--veneer)"/><rect x="178" y="210" width="20" height="5" rx="2" fill="#6b7076"/></svg>
+      <figcaption><b>Single leaf</b><span>Openings from 1050 to 1250&nbsp;mm wide.</span></figcaption>
+    </figure>
+    <figure class="rise" style="--d:80ms">
+      <svg viewBox="0 0 360 420" aria-hidden="true"><rect x="0" y="0" width="360" height="420" fill="#cdbfae"/><rect x="14" y="14" width="164" height="406" fill="var(--veneer)"/><rect x="182" y="14" width="164" height="406" fill="var(--veneer)"/><rect x="156" y="210" width="16" height="5" rx="2" fill="#6b7076"/><rect x="188" y="210" width="16" height="5" rx="2" fill="#6b7076"/></svg>
+      <figcaption><b>Equal double</b><span>Two matching leaves for wide entrances.</span></figcaption>
+    </figure>
+    <figure class="rise" style="--d:160ms">
+      <svg viewBox="0 0 320 420" aria-hidden="true"><rect x="0" y="0" width="320" height="420" fill="#cdbfae"/><rect x="14" y="14" width="196" height="406" fill="var(--veneer)"/><rect x="214" y="14" width="92" height="406" fill="var(--veneer)"/><rect x="186" y="210" width="18" height="5" rx="2" fill="#6b7076"/></svg>
+      <figcaption><b>Offset double</b><span>A main leaf with a side leaf that opens when you need it.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="dark" aria-labelledby="dark-h">
+  <figure class="rise"><img src="img/double-ash.jpg" width="466" height="800" loading="lazy" alt="An equal double entrance door in White Ash with a digital lock, at the Delight Studio"></figure>
+  <div class="t">
+    <h2 id="dark-h" class="rise">Fitted in an hour.</h2>
+    <p class="rise" style="--d:80ms">Door, frame and hardware leave our Bengaluru factory finished and fitted to each other. On site there is no sanding, no painting and no dust: the frame is set to your wall and the door is hung.</p>
+    <p>Shown: the equal double in White Ash, with a digital lock.</p>
+  </div>
+</section>
+
+<section class="cmp wrap" aria-labelledby="cmp-h">
+  <div class="grid">
+    <h2 id="cmp-h" class="rise">Premium or Optimum.</h2>
+    <div class="cols hds">
+      <div class="hd" aria-hidden="true"></div>
+      <div class="hd"><p class="hn">Premium</p><p class="hs">The full entrance system.</p></div>
+      <div class="hd"><p class="hn">Optimum</p><p class="hs">The same engineering, lighter.</p></div>
+    </div>
+    <dl class="cols rows">
+      <div class="r"><dt>Leaf</dt><dd>45 mm, rebated</dd><dd>42 mm, rebated</dd></div>
+      <div class="r"><dt>Locking points</dt><dd>Five</dd><dd>Three</dd></div>
+      <div class="r"><dt>Main lock</dt><dd>EN 12209 mortise, 21 mm deadbolt</dd><dd>EN 12209 mortise, 21 mm deadbolt</dd></div>
+      <div class="r"><dt>Cylinder</dt><dd>6-pin euro, 2 sets of 5 keys</dd><dd>6-pin euro, 5 keys</dd></div>
+      <div class="r"><dt>Hinges</dt><dd>3E, adjustable</dd><dd>2E, adjustable</dd></div>
+      <div class="r"><dt>Finishes</dt><dd>Six CPL veneers</dd><dd>Six CPL veneers</dd></div>
+      <div class="r"><dt>Frame</dt><dd>Wall-wrap, 60 mm architraves</dd><dd>Wall-wrap, 60 mm architraves</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="visit" id="visit" aria-labelledby="visit-h">
+  <div class="grid">
+    <h2 id="visit-h" >See it in person.</h2>
+    <p class="lead" style="--d:80ms">Open it, close it, lock it. Every Delight Studio has the Entrance on display, and a door expert to measure your opening.</p>
+    <div class="act" style="--d:160ms"><a class="btn" href="mailto:namaste@wesmarcdoors.com?subject=Private%20viewing%3A%20The%20Entrance">Book a private viewing</a></div>
+    <ul class="cities">
+      <li ><b>Bengaluru</b><span>Wesmarc House, 100 Feet Road, Indiranagar</span></li>
+      <li  style="--d:60ms"><b>Hyderabad</b><span>Sri Mahaan Heights, Road No. 12, Banjara Hills</span></li>
+      <li  style="--d:120ms"><b>Chennai</b><span>Pantheon Road, Egmore</span></li>
+      <li  style="--d:180ms"><b>Pune</b><span>Kushal Wall Street, FC Road, Shivajinagar</span></li>
+      <li  style="--d:240ms"><b>MegaFactory</b><span>Bommasandra Industrial Area, by appointment</span></li>
+      <li  style="--d:300ms"><b>Call or WhatsApp</b><span><a class="link" href="tel:+919880918981">+91 98809 18981</a></span></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="row"><span>© 2026 Wesmarc Doors Technik Pvt Ltd</span><span><a href="https://www.instagram.com/wesmarcsuperdoors/">Instagram</a> · <a href="https://www.linkedin.com/company/wesmarcdoors/">LinkedIn</a> · <a href="https://www.youtube.com/@wesmarcsuperdoors">YouTube</a> · <a href="#">Privacy</a></span></div>
+  <div class="big" aria-hidden="true">WESMARC</div>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  requestAnimationFrame(() => { document.body.classList.add('loaded'); document.querySelectorAll('.hero-in').forEach(e => e.classList.add('in')); });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add('in'); io.unobserve(e.target); const v = e.target.querySelector('video'); if (v && !reduce) v.play().catch(() => {}); }), { threshold: 0 });
+  document.querySelectorAll('.rise').forEach(el => io.observe(el));
+
+  // Pinned rebate scene: scroll progress 0..1 scrubs 60 frames rendered in Blender (motion/blender/door_system.py)
+  const scene = document.getElementById('rebate'), img = document.getElementById('reb'),
+        steps = [...scene.querySelectorAll('li')], bar = scene.querySelector('.bar i');
+  const N = 60, frames = [];
+  for (let k = 0; k < N; k++) frames.push({ src: `img/rebate/${String(k).padStart(2, '0')}.webp` });
+  // Fetch the 1.1 MB of frames only when the scene is about a screen away, not on first load.
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { frames.forEach(f => { new Image().src = f.src; }); o.disconnect(); } },
+    { rootMargin: '100% 0px' }).observe(scene);
+  scene.classList.add('is-live');
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  let shown = -1;
+  function frame() {
+    const r = scene.getBoundingClientRect();
+    const p = reduce ? 1 : clamp(-r.top / (r.height - innerHeight));
+    const k = Math.round(p * (N - 1));
+    if (k !== shown) { img.src = frames[k].src; shown = k; }
+    const i = p < .58 ? 0 : p < .7 ? 1 : 2;          // beats in the render: swing to f70, seal f64-74, bolt f84-104
+    steps.forEach((s, j) => s.classList.toggle('on', reduce || j === i));
+    bar.style.width = `${p * 100}%`;
+  }
+  addEventListener('scroll', frame, { passive: true }); addEventListener('resize', frame); frame();
+
+  // Live finish: re-skins the door drawings and tints the section
+  const five = document.getElementById('five'), out = document.getElementById('fin-out');
+  document.querySelectorAll('.sw button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.sw button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    document.documentElement.style.setProperty('--veneer', b.dataset.c);
+    five.style.background = b.dataset.g;
+    out.textContent = `${b.dataset.n}. CPL veneer, matched on all four edges.`;
+    document.getElementById('elev').setAttribute('aria-label', `Front elevation of the entrance door in ${b.dataset.n}, with its five locking points marked`);
+  }));
+})();
+</script>
+</body>
+</html>

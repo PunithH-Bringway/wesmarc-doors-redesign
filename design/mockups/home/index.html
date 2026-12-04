@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Wesmarc Super Doors · German-engineered doors and frames</title>
+<meta name="description" content="German-engineered rebated doors and wall-wrap frames, built as one system in Bengaluru.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero-door.jpg">
+<style>
+:root{
+  /* Light-first, colours taken from the material (veneers), brand red on the one action */
+  --bg:#f0efec; --surface:#e3e2de; --ink:#17130f; --muted:#5c544b;
+  --accent:#b5121b; --accent-ink:#ffffff;
+  --walnut:#2a1e16; --walnut-ink:#f0efec; --walnut-2:#342519;
+  --white:#ffffff;
+  --display:"Bodoni Moda", "Didot", Georgia, serif;
+  --text:"Jost", "Futura", system-ui, sans-serif;
+  --step-small:clamp(.8125rem,.79rem + .1vw,.875rem);
+  --step-body:clamp(1.0625rem,1rem + .25vw,1.1875rem);
+  --step-lead:clamp(1.25rem,1.1rem + .7vw,1.625rem);
+  --step-head:clamp(2rem,1.3rem + 3.2vw,4rem);
+  --m:clamp(16px,2.2vw,32px);
+  --gap:clamp(120px,14vw,200px);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 var(--step-body)/1.6 var(--text);letter-spacing:.01em;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{padding-inline:var(--m)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(12px,1.6vw,24px)}
+h1,h2,h3{font-family:var(--display);font-weight:500;letter-spacing:-.02em;line-height:.95}
+h2{font-size:var(--step-head)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font:500 var(--step-body)/1 var(--text);border:0;border-radius:0;cursor:pointer;transition:transform .25s var(--ease),background .25s}
+.btn:hover{background:#8f0e15}.btn:active{transform:scale(.97)}
+.link{text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px;transition:color .2s}
+.link:hover{color:var(--accent)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Hero: the door set into the name ---------- */
+.hero{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:24px var(--m)}
+.nav{display:flex;justify-content:space-between;align-items:center;font-size:var(--step-small)}
+.nav .mark{font-family:var(--display);font-size:20px;letter-spacing:.02em;text-decoration:none}
+.nav ul{display:flex;gap:clamp(16px,3vw,48px);list-style:none}
+.nav ul a{text-decoration:none;font-size:var(--step-small)}
+.nav ul a:hover{text-decoration:underline;text-underline-offset:.3em}
+.name{align-self:center;display:flex;justify-content:center;align-items:flex-end;font-size:clamp(64px,16.5vw,300px);line-height:.8;letter-spacing:-.05em;white-space:nowrap}
+.name span{display:block}
+.doorway{position:relative;width:.4em;height:1.02em;margin:0 .06em .0em;background:var(--walnut);padding:.035em .035em 0;flex:none}
+.doorway img{width:100%;height:100%;object-fit:cover}
+.hero-foot{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:end}
+.hero-foot p{grid-column:1/6;font-size:var(--step-lead);line-height:1.35;max-width:26ch}
+.hero-foot .btn{grid-column:10/13;justify-self:end}
+
+/* ---------- Intro: heading captions a panorama ---------- */
+.intro{padding-top:clamp(96px,9vw,140px)}
+.intro .grid{align-items:end}
+.intro h2{grid-column:1/8;font-size:clamp(48px,6.5vw,104px)}
+.caps{grid-column:8/13;display:flex;gap:32px}
+.caps p{flex:1;font-size:var(--step-body);line-height:1.5}
+.pano{margin-top:40px;width:100%;aspect-ratio:2/1;object-fit:cover}
+
+/* ---------- Showcase: square plate ---------- */
+.show{margin-top:var(--gap);background:var(--white);min-height:88svh;display:grid;grid-template-columns:1fr 1fr}
+.plate{padding:40px;display:grid;place-items:center}
+.plate img{width:100%;aspect-ratio:1;object-fit:cover}
+.show .col{padding:40px var(--m) 40px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:48px}
+.tabs{display:flex;gap:28px;list-style:none}
+.tabs button{background:none;border:0;font:400 var(--step-body)/1.4 var(--text);color:var(--muted);cursor:pointer;padding:6px 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+.tabs button:hover{color:var(--ink)}
+.show h2{font-size:clamp(32px,3vw,48px)}
+.show .desc{margin-top:28px;max-width:34ch}
+.cells{display:grid;grid-template-columns:1fr 1fr}
+.cells a{min-height:72px;display:flex;align-items:center;padding:0 24px;text-decoration:none;font-weight:500;transition:filter .2s}
+.cells a:first-child{background:var(--ink);color:var(--bg)}
+.cells a:last-child{background:var(--surface)}
+.cells a:hover{filter:brightness(1.12)}
+
+/* ---------- Features: one-size name columns ---------- */
+.eng{padding-block:var(--gap)}
+.eng .grid{align-items:center;row-gap:48px}
+.eng figure{grid-column:1/7;margin:0}
+.eng figure img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--white)}
+.eng figcaption{margin-top:12px;font-size:var(--step-small);color:var(--muted)}
+.eng .t{grid-column:8/13}
+.eng h2{font-size:clamp(40px,4.6vw,76px)}
+.eng .claims{list-style:none;margin-top:56px;display:grid;gap:36px}
+.eng .claims b{display:block;font:500 var(--step-lead)/1.3 var(--text)}
+.eng .claims span{display:block;margin-top:6px;max-width:40ch}
+.eng .link{display:inline-block;margin-top:48px}
+
+/* ---------- Live thing: the wall slider ---------- */
+.wall{background:var(--walnut);color:var(--walnut-ink);padding:var(--gap) var(--m)}
+.wall .grid{align-items:center;row-gap:48px}
+.wall h2{grid-column:1/7;font-size:clamp(40px,5vw,84px)}
+.wall .ctl{grid-column:1/6;grid-row:2}
+
+.wall output{display:block;font-family:var(--display);font-size:clamp(56px,7vw,120px);line-height:1;letter-spacing:-.03em}
+.wall .verdict{margin-top:16px;font-size:var(--step-lead);line-height:1.35;max-width:24ch}
+input[type=range]{width:100%;margin-top:32px;accent-color:var(--walnut-ink);height:44px}
+.sw{display:flex;gap:12px;margin-top:32px;list-style:none;flex-wrap:wrap}
+.sw button{width:44px;height:44px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:transform .2s}
+.sw button[aria-pressed=true]{border-color:var(--walnut-ink);transform:scale(1.08)}
+.sw button:hover{transform:scale(1.08)}
+.swname{margin-top:12px;font-size:var(--step-small)}
+.wall figure{grid-column:7/13;grid-row:1/3}
+.wall svg{width:100%;height:auto;display:block}
+.wall figcaption{margin-top:16px;font-size:var(--step-small);color:#cbbfb3}
+
+/* ---------- Stats: quiet figure lines ---------- */
+.stats{padding-block:var(--gap)}
+.stats .rows{grid-column:2/8}
+.stats h2{font-size:clamp(24px,2vw,30px);margin:0 0 56px 156px}
+.stats dl{display:grid;grid-template-columns:132px 1fr;column-gap:24px;row-gap:28px;align-items:baseline}
+.stats dt{text-align:right;font:500 clamp(26px,2.2vw,32px)/1 var(--display);font-variant-numeric:tabular-nums}
+.stats dd{max-width:40ch;color:var(--muted)}
+.stats .ph{grid-column:9/13;margin-top:0}
+.stats .ph img{width:100%;aspect-ratio:1;object-fit:cover}
+
+
+
+/* ---------- Work: giant title, uneven wall ---------- */
+.work{background:var(--surface);padding:var(--gap) 16px}
+.work .top{display:flex;justify-content:space-between;align-items:baseline}
+.work h2{font-size:clamp(72px,9vw,136px);line-height:.9;letter-spacing:-.04em;text-transform:uppercase}
+.projects{margin-top:48px;display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;row-gap:48px}
+.projects figure{margin:0}
+.projects img{width:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.projects .ph{overflow:hidden}
+.projects figure:hover img{transform:scale(1.03)}
+.projects figcaption{margin-top:16px}
+.projects figcaption b{display:block;font:500 var(--step-lead)/1.3 var(--text)}
+.projects figcaption span{display:block;margin-top:4px;color:var(--muted);max-width:36ch}
+.p1{grid-column:1/8;grid-row:1/3}.p1 img{aspect-ratio:4/5}
+.p2{grid-column:9/13}.p2 img{aspect-ratio:4/3}
+.p3{grid-column:9/13}.p3 img{aspect-ratio:4/3}
+
+/* ---------- Contact: address in display rows ---------- */
+.contact .row{display:flex;align-items:flex-end;min-height:150px;padding:0 20px 22px;font:400 clamp(36px,5.4vw,84px)/1 var(--display);letter-spacing:-.02em;text-decoration:none}
+.contact .row:nth-child(odd){background:var(--bg)}
+.contact .row:nth-child(even){background:var(--surface)}
+a.row{transition:color .2s}a.row:hover{color:var(--accent)}
+.contact .hello{gap:24px;align-items:center;padding-bottom:0}
+.contact .arrow{display:inline-grid;place-items:center;width:.9em;height:.9em;border-radius:50%;background:var(--accent);color:#fff;text-decoration:none;font-family:var(--text);font-size:.55em;transition:transform .25s var(--ease)}
+.contact .arrow:hover{transform:translateX(6px)}
+
+/* ---------- Footer: invitation over a cropped name ---------- */
+footer{background:var(--walnut);color:var(--walnut-ink);min-height:100svh;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:clamp(48px,8vw,120px) var(--m) 0}
+footer .inv{font-size:clamp(44px,5vw,84px);grid-column:1/8}
+footer .inv + .btn{margin-top:40px}
+footer .soc{grid-column:10/13;list-style:none;display:flex;flex-direction:column;gap:6px}
+footer .soc a{text-decoration:none}footer .soc a:hover{text-decoration:underline}
+footer .legal{margin-top:auto;display:flex;justify-content:space-between;font-size:var(--step-small);color:#cbbfb3;padding-bottom:12px}
+footer .big{font:500 28vw/.8 var(--display);letter-spacing:-.05em;white-space:nowrap;transform:translateY(22%);margin-left:-.04em}
+
+/* ---------- Motion ---------- */
+.rise{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0ms)}
+.rise.in{opacity:1;transform:none}
+.shutter{clip-path:inset(0 100% 0 0)}
+.shutter img{transform:scale(1.12);transform-origin:left center}
+.loaded .shutter{clip-path:inset(0 0 0 0);transition:clip-path 1.1s var(--ease) .25s}
+.loaded .shutter img{transform:scale(1);transition:transform 1.6s var(--ease) .25s}
+.wipe{clip-path:inset(100% 0 0 0);transition:clip-path 1s var(--ease)}
+.wipe.in{clip-path:inset(0 0 0 0)}
+.drift{transition:transform .1s linear}
+.no-js .rise{opacity:1;transform:none}.no-js .shutter,.no-js .wipe{clip-path:none}.no-js .shutter img{transform:none}
+@media (prefers-reduced-motion:reduce){
+  .rise{opacity:1;transform:none;transition:none}
+  .shutter,.wipe{clip-path:none!important;transition:none!important}.shutter img{transform:none!important}
+}
+
+/* ---------- Phone ---------- */
+@media (max-width:760px){
+  .nav ul li:not(:last-child){display:none}
+  .name{flex-direction:column;align-items:center;font-size:19vw;line-height:.9}
+  .doorway{width:34vw;height:58vw;margin:.1em 0;padding:6px 6px 0}
+  .hero-foot{display:block}.hero-foot p{margin-bottom:20px}.hero-foot .btn{width:100%}
+  .intro h2{font-size:12vw;grid-column:1/-1}
+  .intro .caps{grid-column:1/-1;margin-top:24px}
+  .caps{flex-direction:column;gap:12px}.caps p{width:auto;font-size:14px}
+  .pano{aspect-ratio:4/5;margin-inline:calc(var(--m) * -1);width:calc(100% + var(--m) * 2);max-width:none}
+  .show{grid-template-columns:1fr}.plate{padding:16px}.show .col{padding:16px var(--m) 32px}
+  .tabs{gap:18px;flex-wrap:wrap}.tabs button{font-size:17px}
+  .cells{grid-template-columns:1fr;gap:8px}.cells a{min-height:60px}
+  .eng figure,.eng .t{grid-column:1/-1}.eng .claims{margin-top:32px}
+  .wall h2,.wall .ctl,.wall figure{grid-column:1/-1;grid-row:auto}
+  .stats .rows{grid-column:1/-1}.stats dl{grid-template-columns:88px 1fr}.stats dt{font-size:24px}
+  .stats h2{margin-left:112px}.stats .ph{grid-column:6/13;margin-top:56px}
+  .work .top{flex-direction:column;gap:12px}.work h2{font-size:17vw}
+  .p1,.p2,.p3{grid-column:1/-1;grid-row:auto}
+  .contact .row{min-height:84px;font-size:8.4vw;padding:0 16px 16px}
+  .contact .hello{background:var(--accent)!important;color:#fff}
+  .contact .hello .arrow{background:#fff;color:var(--accent)}
+  footer .grid{display:block}footer .inv{font-size:11vw}footer .btn{width:100%}
+  footer .soc{flex-direction:row;flex-wrap:wrap;gap:16px;margin-top:32px}
+  footer .big{font-size:34vw}
+}
+</style>
+</head>
+<body class="no-js">
+<script>document.body.classList.replace('no-js','js')</script>
+
+<header class="hero">
+  <nav class="nav" aria-label="Main">
+    <a class="mark" href="#">Wesmarc</a>
+    <ul>
+      <li><a href="#doors">Doors</a></li>
+      <li><a href="#engineering">Engineering</a></li>
+      <li><a href="#wall">Frames</a></li>
+      <li><a href="#studio">Studios</a></li>
+      <li><a href="#studio">Enquire</a></li>
+    </ul>
+  </nav>
+  <h1 class="name" aria-label="Wesmarc Super Doors">
+    <span aria-hidden="true">WES</span>
+    <span class="doorway shutter" aria-hidden="true"><img src="img/hero-door.jpg" width="360" height="1000" alt="" fetchpriority="high"></span>
+    <span aria-hidden="true">MARC</span>
+  </h1>
+  <div class="hero-foot">
+    <p class="rise hero-in" style="--d:500ms">German-engineered doors and frames, built as one system in Bengaluru.</p>
+    <a class="btn rise hero-in" style="--d:650ms" href="#doors">Explore the doors</a>
+  </div>
+</header>
+
+<main>
+<section class="intro wrap" aria-labelledby="intro-h">
+  <div class="grid">
+  <h2 id="intro-h" class="rise">Not just a door. A&nbsp;Super&nbsp;Door.</h2>
+  <div class="caps">
+    <p class="rise" style="--d:80ms">A rebated leaf that closes into its frame, sealed on all sides.</p>
+    <p class="rise" style="--d:160ms">A frame that wraps the full thickness of your wall.</p>
+  </div>
+  </div>
+  <img class="pano" src="img/pano-tall.jpg" width="1158" height="560" loading="lazy" alt="Two super-tall walnut doors in their wall-wrap frames, set in a white hallway">
+</section>
+
+<section class="show" id="doors" aria-labelledby="show-h">
+  <div class="plate"><img id="show-img" src="img/sq-entrance.jpg" width="466" height="466" loading="lazy" alt="Wesmarc entrance door in light oak, opened"></div>
+  <div class="col">
+    <ul class="tabs" role="tablist" aria-label="Door families">
+      <li><button role="tab" aria-selected="true" data-k="entrance">Entrance</button></li>
+      <li><button role="tab" aria-selected="false" data-k="interior">Interior</button></li>
+      <li><button role="tab" aria-selected="false" data-k="glass">Glass</button></li>
+      <li><button role="tab" aria-selected="false" data-k="frame">Frame</button></li>
+    </ul>
+    <div role="tabpanel" aria-live="polite">
+      <h2 id="show-h">The entrance door.</h2>
+      <p class="desc" id="show-desc">A 45&nbsp;mm rebated leaf, five locking points and an EN&nbsp;12209 mortise lock, behind a veneer you choose from sixteen.</p>
+    </div>
+    <div class="cells"><a href="#" id="show-link">See the entrance door</a><a href="#studio">Book a studio visit</a></div>
+  </div>
+</section>
+
+<section class="eng wrap" id="engineering" aria-labelledby="eng-h">
+  <div class="grid">
+    <figure class="rise"><img src="img/rebate-macro.webp" width="1000" height="1250" loading="lazy" alt="Close-up of the door's free edge: the rebate lip steps over the leaf body"><figcaption>The rebate, rendered from the door's own dimensions.</figcaption></figure>
+    <div class="t">
+      <h2 id="eng-h" class="rise">Science inside. Simple outside.</h2>
+      <ul class="claims">
+        <li class="rise"><b>It closes into itself.</b><span>The leaf steps into its frame on three sides and seals all round, so sound and draughts have no straight path through.</span></li>
+        <li class="rise" style="--d:80ms"><b>It fits your wall.</b><span>One frame wraps the wall from face to face, whatever its thickness. No gaps to fill, no paint to touch up.</span></li>
+        <li class="rise" style="--d:160ms"><b>It arrives finished.</b><span>Door, frame and hardware are made and fitted to each other in our Bengaluru factory, then hung on site in about an hour.</span></li>
+      </ul>
+      <a class="link rise" href="../entrance/index.html#rebate">Watch the Entrance close</a>
+    </div>
+  </div>
+</section>
+
+<section class="wall" id="wall" aria-labelledby="wall-h">
+  <div class="grid">
+    <h2 id="wall-h" class="rise">How thick is your wall?</h2>
+    <div class="ctl">
+      <label for="wt" class="sr">Wall thickness, in millimetres</label>
+      <output id="wt-out" for="wt">150 mm</output>
+      <p class="verdict" id="verdict">Fits. One frame, wall to wall.</p>
+      <input id="wt" type="range" min="80" max="320" step="5" value="150">
+      <ul class="sw" aria-label="Frame finish">
+        <li><button aria-pressed="true" data-c="#b48a5a" data-n="Natural Oak" style="background:#b48a5a" aria-label="Natural Oak"></button></li>
+        <li><button aria-pressed="false" data-c="#5a3b28" data-n="Stained Walnut" style="background:#5a3b28" aria-label="Stained Walnut"></button></li>
+        <li><button aria-pressed="false" data-c="#e3dccf" data-n="White Ash" style="background:#e3dccf" aria-label="White Ash"></button></li>
+        <li><button aria-pressed="false" data-c="#f4f2ee" data-n="Bianco Puro" style="background:#f4f2ee" aria-label="Bianco Puro"></button></li>
+        <li><button aria-pressed="false" data-c="#1c1a19" data-n="Nero Notte" style="background:#1c1a19" aria-label="Nero Notte"></button></li>
+      </ul>
+      <p class="swname" id="swname">Natural Oak</p>
+    </div>
+    <figure>
+      <svg id="sect" viewBox="0 40 600 340" role="img" aria-label="Plan section of the wall-wrap frame around a 150 mm wall">
+        <rect id="w-wall" x="0" y="150" width="600" height="120" fill="#8e8277"/>
+        <rect id="w-gap" x="210" y="150" width="180" height="120" fill="#2a1e16"/>
+        <g id="frame"></g>
+      </svg>
+      <figcaption>Plan section through the jamb. The frame wraps walls from 80 to 280&nbsp;mm.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="stats wrap" aria-labelledby="stats-h">
+  <div class="grid">
+    <div class="rows">
+      <h2 id="stats-h" class="rise">The numbers</h2>
+      <dl>
+        <dt class="rise">45 mm</dt><dd class="rise" style="--d:60ms">The Premium door leaf, rebated on three sides.</dd>
+        <dt class="rise">2,00,000</dt><dd class="rise" style="--d:60ms">Opening cycles each hinge and cylinder is tested to.</dd>
+        <dt class="rise">60 min</dt><dd class="rise" style="--d:60ms">To fit a door and its frame on site, with no dust.</dd>
+        <dt class="rise">2,00,000</dt><dd class="rise" style="--d:60ms">Square feet of automated factory in Bommasandra, Bengaluru.</dd>
+      </dl>
+    </div>
+    <div class="ph"><img class="rise" src="img/hw-Security-bolts.jpg" width="466" height="800" loading="lazy" alt="Security locking bolts on the edge of a door leaf"></div>
+  </div>
+</section>
+
+<section class="work" aria-labelledby="work-h">
+  <div class="top"><h2 id="work-h" class="rise">Installed</h2><a class="link" href="#">See all projects</a></div>
+  <div class="projects">
+    <figure class="p1 rise"><div class="ph"><img src="img/w-Super-Tall-1.jpg" width="900" height="1041" loading="lazy" alt="Super-tall walnut doors in a white double-height hall"></div><figcaption><b>A residence in Bengaluru</b><span>Super-tall doors in Stained Walnut, floor to ceiling through a double-height hall.</span></figcaption></figure>
+    <figure class="p2 rise" style="--d:80ms"><div class="ph"><img src="img/w-Variety-of-style.jpg" width="900" height="1041" loading="lazy" alt="Walnut double doors with glass panels opening onto a living room"></div><figcaption><b>A villa in Hyderabad</b><span>Glazed double doors between the hall and the living room.</span></figcaption></figure>
+    <figure class="p3 rise" style="--d:160ms"><div class="ph"><img src="img/w-Water-Resistant.jpg" width="900" height="1041" loading="lazy" alt="White door in a black marble bathroom"></div><figcaption><b>An apartment in Chennai</b><span>A white door in a marble bathroom, sealed against steam and splash.</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="contact" id="studio" aria-labelledby="contact-h">
+  <h2 id="contact-h" class="sr">Visit the studio</h2>
+  <p class="row">Delight Studio Bengaluru</p>
+  <a class="row" href="https://maps.google.com/?q=Wesmarc+House+100+Feet+Road+Indiranagar+Bengaluru">Wesmarc House, 100 Feet Road</a>
+  <p class="row">Indiranagar, Bengaluru 560038</p>
+  <p class="row">Monday to Saturday, 10 to 7</p>
+  <a class="row" href="tel:+919880918981">+91 98809 18981</a>
+  <p class="row hello">Hello <a class="arrow" href="mailto:namaste@wesmarcdoors.com?subject=Studio%20visit" aria-label="Email the studio"><svg width="40%" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a></p>
+</section>
+</main>
+
+<footer aria-labelledby="foot-h">
+  <div class="grid">
+    <div style="grid-column:1/8">
+      <h2 id="foot-h" class="inv">Start with your&nbsp;doorway.</h2>
+      <a class="btn" href="mailto:namaste@wesmarcdoors.com?subject=Enquiry">Enquire</a>
+    </div>
+    <ul class="soc">
+      <li><a href="https://www.instagram.com/wesmarcsuperdoors/">Instagram</a></li>
+      <li><a href="https://www.linkedin.com/company/wesmarcdoors/">LinkedIn</a></li>
+      <li><a href="https://www.youtube.com/@wesmarcsuperdoors">YouTube</a></li>
+      <li><a href="https://api.whatsapp.com/send?phone=919880918981">WhatsApp</a></li>
+    </ul>
+  </div>
+  <div class="legal"><span>© 2026 Wesmarc Doors Technik Pvt Ltd</span><span><a href="#">Privacy</a> · <a href="#">Terms</a></span></div>
+  <div class="big" aria-hidden="true">WESMARC</div>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  requestAnimationFrame(() => { document.body.classList.add('loaded'); document.querySelectorAll('.hero-in').forEach(e => e.classList.add('in')); });
+
+  // Entrances, once
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in'); io.unobserve(e.target);
+    if (e.target.tagName === 'VIDEO' && !reduce) e.target.play().catch(() => {});
+  }), { threshold: 0 });
+  document.querySelectorAll('.rise,.wipe').forEach(el => io.observe(el));
+
+  // Panorama drifts with scroll
+  const pano = document.querySelector('.pano');
+  if (!reduce) addEventListener('scroll', () => {
+    const r = pano.getBoundingClientRect();
+    pano.style.objectPosition = `center ${50 + (r.top / innerHeight) * 18}%`;
+  }, { passive: true });
+
+  // Showcase tabs
+  const fam = {
+    entrance:{img:'img/sq-entrance.jpg',alt:'Wesmarc entrance door in light oak, opened',t:'The entrance door.',d:'A 45 mm rebated leaf, five locking points and an EN 12209 mortise lock, behind a veneer you choose from sixteen.',l:'See the entrance door'},
+    interior:{img:'img/sq-interior.jpg',alt:'Light oak interior door beside a garden window',t:'The interior door.',d:'A quiet door for every room, sealed all round, with a 180° swing and concealed adjustable hinges.',l:'See the interior door'},
+    glass:{img:'img/sq-glass.jpg',alt:'Walnut double doors with glass panels opening onto a living room',t:'The glass door.',d:'10 mm glass in a slim engineered frame, hung on 2D adjustable hinges.',l:'See the glass door'},
+    frame:{img:'img/exploded.jpg',alt:'Exploded view of the wall-wrap frame: jamb, head and architraves around the door leaf',t:'The wall-wrap frame.',d:'One jamb and two 60 mm architraves, mitred at 45° and adjustable by 20 mm, wrapping the wall end to end.',l:'See the frame'}
+  };
+  const tabs = [...document.querySelectorAll('.tabs button')];
+  tabs.forEach((b,i) => {
+    b.addEventListener('click', () => {
+      tabs.forEach(x => x.setAttribute('aria-selected', x === b));
+      const f = fam[b.dataset.k], img = document.getElementById('show-img');
+      img.src = f.img; img.alt = f.alt;
+      document.getElementById('show-h').textContent = f.t;
+      document.getElementById('show-desc').textContent = f.d;
+      document.getElementById('show-link').textContent = f.l;
+    });
+    b.addEventListener('keydown', e => {
+      const n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (n) { const t = tabs[(i + n + tabs.length) % tabs.length]; t.focus(); t.click(); }
+    });
+  });
+
+
+  // Live thing: wall-wrap frame cross-section
+  const range = document.getElementById('wt'), out = document.getElementById('wt-out'),
+        verdict = document.getElementById('verdict'), g = document.getElementById('frame'),
+        svg = document.getElementById('sect'), swName = document.getElementById('swname');
+  let col = '#b48a5a';
+  const MIN = 80, MAX = 280; // shortcut: 280 is the conservative figure until the client confirms 280 vs 405
+  function draw() {
+    const t = +range.value, s = 0.9;            // px per mm
+    const wallH = t * s, top = 210 - wallH / 2;   // wall band, centred
+    const arch = 60 * s, archT = 14, jambW = 34;  // 60 mm architrave, ~16 mm thick
+    document.getElementById('w-wall').setAttribute('y', top);
+    document.getElementById('w-wall').setAttribute('height', wallH);
+    document.getElementById('w-gap').setAttribute('y', top);
+    document.getElementById('w-gap').setAttribute('height', wallH);
+    const fits = t >= MIN && t <= MAX;
+    const x = 210 - jambW;
+    g.innerHTML = fits ? `
+      <rect x="${x}" y="${top}" width="${jambW}" height="${wallH}" fill="${col}"/>
+      <rect x="${x - arch + jambW}" y="${top - archT}" width="${arch}" height="${archT}" fill="${col}"/>
+      <rect x="${x - arch + jambW}" y="${top + wallH}" width="${arch}" height="${archT}" fill="${col}"/>
+      <rect x="210" y="${top + wallH * .18}" width="150" height="${Math.min(45 * s, wallH * .6)}" fill="${col}" opacity=".85"/>
+      <rect x="203" y="${top + wallH * .18}" width="7" height="${Math.min(45 * s, wallH * .6)}" fill="#17130f"/>`
+      : `<rect x="${x}" y="${top}" width="${jambW}" height="${wallH}" fill="none" stroke="${col}" stroke-width="3" stroke-dasharray="8 6"/>`;
+    out.textContent = `${t} mm`;
+    verdict.textContent = fits ? 'Fits. One frame, wall to wall.' : t > MAX ? `Above ${MAX} mm we make the frame to order. Talk to us.` : `Below ${MIN} mm, ask us about a slim frame.`;
+    svg.setAttribute('aria-label', `Plan section of the wall-wrap frame around a ${t} mm wall`);
+  }
+  range.addEventListener('input', draw);
+  document.querySelectorAll('.sw button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.sw button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    col = b.dataset.c; swName.textContent = b.dataset.n; draw();
+  }));
+  draw();
+})();
+</script>
+</body>
+</html>

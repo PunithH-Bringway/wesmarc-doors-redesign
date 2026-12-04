@@ -1,0 +1,19 @@
+.DS_Store
+node_modules/
+.next/
+out/
+dist/
+
+# local tool state
+.taste-skill/
+
+# third-party clone; reinstall per motion/README.md
+motion/blender/vendor/
+
+# heavy render outputs; the page uses the WebP copies in design/mockups/entrance/img/rebate/
+motion/blender/renders/rebate_seq/
+*.blend1
+
+# old-site assets and client deliveries: kept local, not published (rights unconfirmed)
+reference/
+assets-inbox/
