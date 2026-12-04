@@ -1,0 +1,59 @@
+/* Wesmarc design tokens. Light-first: colours come from the veneers; brand red marks the one action. */
+:root {
+  --bg: #f0efec;
+  --surface: #e3e2de;
+  --ink: #17130f;
+  --muted: #5c544b;
+  --accent: #b5121b;
+  --accent-ink: #ffffff;
+  --walnut: #2a1e16;
+  --walnut-ink: #f0efec;
+  --walnut-muted: #cbbfb3;
+  --white: #ffffff;
+  --veneer: #b48a5a;
+
+  --display: var(--font-display), "Didot", Georgia, serif;
+  --text: var(--font-text), "Futura", system-ui, sans-serif;
+
+  /* Type scale: five steps + the monument size for names. */
+  --step-small: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
+  --step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --step-head: clamp(2.25rem, 1.4rem + 3.4vw, 4.5rem);
+  --step-mega: clamp(4.5rem, 2rem + 10vw, 12rem);
+
+  --m: clamp(16px, 2.2vw, 32px);
+  --gap: clamp(120px, 13vw, 200px);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 var(--step-body) / 1.6 var(--text);
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+img, video { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -0.02em; line-height: 0.95; }
+h2 { font-size: var(--step-head); }
+
+.wrap { padding-inline: var(--m); }
+.grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: clamp(12px, 1.6vw, 24px); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: 0 30px;
+  background: var(--accent); color: var(--accent-ink);
+  text-decoration: none; font: 500 var(--step-body) / 1 var(--text);
+  border: 0; border-radius: 0; cursor: pointer;
+  transition: background 0.25s, transform 0.25s var(--ease);
+}
+.btn:hover { background: #8f0e15; }
+.btn:active { transform: scale(0.97); }
+.link { text-decoration: underline; text-underline-offset: 0.28em; text-decoration-thickness: 1px; transition: color 0.2s; }
+.link:hover { color: var(--accent); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

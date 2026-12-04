@@ -1,6 +1,7 @@
 # Wesmarc Doors: Website Redesign Plan
 
-Status (2026-12-03): **Phase 1 drafted** (`docs/redirect-map.csv`, `docs/spec-sheet.md`, `docs/copy-deck.md`). **Phase 2 started**: homepage mockup v1 at `design/mockups/home/index.html` and the Entrance model page v1 at `design/mockups/entrance/index.html` (each folder has a `CRITIQUE.md`). Theme decided: light-first.
+Status (2026-12-03): **Phase 1 drafted** (`docs/redirect-map.csv`, `docs/spec-sheet.md`, `docs/copy-deck.md`). **Phase 2 started**: homepage mockup v1 at `design/mockups/home/index.html` and the Entrance model page v1 at `design/mockups/entrance/index.html` (each folder has a `CRITIQUE.md`).
+**Phase 3 started** (2026-12-04): Blender door model + the rebate-close animation (`motion/`). **Phase 4 started**: Next.js site in `site/` with `/` and `/doors/entrance/` ported, design tokens, and the 48 old-site redirects. Repo: github.com/PunithH-Bringway/wesmarc-doors-redesign (public; the mockups are on GitHub Pages, noindex). Theme decided: light-first.
 Date: 2026-12-03
 
 ---

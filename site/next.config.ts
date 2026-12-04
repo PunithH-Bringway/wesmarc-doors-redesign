@@ -1,0 +1,36 @@
+import type { NextConfig } from "next";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+
+/**
+ * Permanent redirects from the old WordPress URLs, read from the one source of truth: docs/redirect-map.csv.
+ * URLs keep WordPress's trailing slash (trailingSlash: true), so each old URL resolves in one hop.
+ */
+export function oldSiteRedirects(csv: string) {
+  // "/veneers" -> "/veneers/", "/partners?city=x" -> "/partners/?city=x"; anchors and queries stay after the slash.
+  const slash = (p: string) => p.replace(/^([^?#]*?)\/?(?=[?#]|$)/, "$1/");
+  const seen = new Set<string>();
+  return csv
+    .trim()
+    .split("\n")
+    .slice(1)
+    .map((line) => line.split(","))
+    .filter(([source, , status]) => status === "301" && !source.includes(":"))
+    .map(([source, destination]) => ({ source: slash(source), destination: slash(destination), permanent: true }))
+    .filter((r) => {
+      if (r.source === r.destination || seen.has(r.source)) return false; // a loop or a duplicate (/veneers and /veneers/)
+      seen.add(r.source);
+      return true;
+    });
+}
+
+const nextConfig: NextConfig = {
+  trailingSlash: true,   // match the old site, so all 231 /blogs/<slug>/ URLs stay byte-identical
+  cacheComponents: true,
+  partialPrefetching: true,
+  async redirects() {
+    return oldSiteRedirects(readFileSync(path.join(process.cwd(), "..", "docs", "redirect-map.csv"), "utf8"));
+  },
+};
+
+export default nextConfig;
