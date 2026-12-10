@@ -125,7 +125,7 @@ export default function Home() {
         </section>
 
         <section className="work" aria-labelledby="work-h">
-          <div className="top"><h2 id="work-h" className="rise">In every room</h2><a className="link" href="#">See the gallery</a></div>
+          <div className="top"><h2 id="work-h" className="rise">In every room</h2><Link className="link" href="/projects/">See every room</Link></div>
           <div className="projects">
             {PROJECTS.map((p, k) => (
               <figure key={p.cls} className={`${p.cls} rise`} style={d(k * 80)}>
@@ -168,7 +168,7 @@ export default function Home() {
             <li><a href="https://api.whatsapp.com/send?phone=919880918981">WhatsApp</a></li>
           </ul>
         </div>
-        <div className="legal"><span>© 2026 Wesmarc Doors Technik Pvt Ltd</span><span><Link href="/about/">About Wesmarc</Link> · <a href="#">Privacy</a> · <a href="#">Terms</a></span></div>
+        <div className="legal"><span>© 2026 Wesmarc Doors Technik Pvt Ltd</span><span><Link href="/about/">About Wesmarc</Link> · <Link href="/projects/">Rooms</Link> · <a href="#">Privacy</a> · <a href="#">Terms</a></span></div>
         <div className="big" aria-hidden="true">WESMARC</div>
       </footer>
     </div>

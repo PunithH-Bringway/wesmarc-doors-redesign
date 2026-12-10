@@ -1,0 +1,37 @@
+/* /projects/ page. Nav, visit, footer from entrance.css. */
+.p-projects .pr-hero { padding-top: clamp(110px, 12vw, 170px); padding-bottom: var(--gap); display: grid; grid-template-columns: 7fr 5fr; column-gap: clamp(24px, 5vw, 80px); grid-template-rows: auto auto 1fr; }
+.p-projects .pr-hero h1 { grid-column: 1; font-size: clamp(2.8rem, 0.6rem + 5vw, 6rem); letter-spacing: -0.045em; line-height: 0.92; }
+.p-projects .pr-hero p { grid-column: 1; margin-top: 28px; font-size: var(--step-lead); line-height: 1.4; max-width: 34ch; }
+.p-projects .pr-hero .btn { grid-column: 1; margin-top: 32px; justify-self: start; align-self: start; }
+.p-projects .pr-hero-img { grid-column: 2; grid-row: 1 / 4; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; align-self: end; }
+
+.p-projects .pr-homes { background: var(--surface); padding-block: var(--gap); }
+.p-projects .pr-head { display: grid; grid-template-columns: 7fr 5fr; column-gap: clamp(24px, 5vw, 80px); align-items: end; }
+.p-projects .pr-head h2, .p-projects .pr-sector h2, .p-projects .pr-theatre h2 { font-size: clamp(2.6rem, 1.2rem + 4.4vw, 5.6rem); }
+.p-projects .pr-head p { max-width: 36ch; }
+/* Columns, not rows, so mixed-height renders keep their own proportions. */
+.p-projects .pr-grid { list-style: none; margin-top: 56px; padding: 0 var(--m); columns: 3; column-gap: 16px; }
+.p-projects .pr-grid li { break-inside: avoid; margin-bottom: 28px; }
+.p-projects .pr-grid img { width: 100%; height: auto; }
+.p-projects .pr-grid span { display: block; margin-top: 10px; font-size: var(--step-small); color: var(--muted); }
+
+.p-projects .pr-sector { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(32px, 6vw, 112px); align-items: center; padding-block: var(--gap); }
+.p-projects .pr-sector:nth-of-type(odd) figure { order: 2; }
+.p-projects .pr-sector figure { margin: 0; }
+.p-projects .pr-sector img { width: 100%; height: auto; max-height: 82svh; object-fit: cover; }
+.p-projects .pr-sector figcaption { margin-top: 12px; font-size: var(--step-small); color: var(--muted); }
+.p-projects .pr-sector p { margin-top: 24px; max-width: 34ch; font-size: var(--step-lead); line-height: 1.4; }
+
+.p-projects .pr-theatre { background: var(--walnut); color: var(--walnut-ink); padding-bottom: var(--gap); }
+.p-projects .pr-theatre img { width: 100%; height: auto; aspect-ratio: 2000 / 625; object-fit: cover; }
+.p-projects .pr-theatre .wrap { display: grid; grid-template-columns: 7fr 5fr; column-gap: clamp(24px, 5vw, 80px); align-items: end; padding-top: clamp(40px, 5vw, 72px); }
+.p-projects .pr-theatre p { max-width: 36ch; color: var(--walnut-muted); }
+.p-projects .pr-theatre .link { color: var(--walnut-ink); }
+
+@media (max-width: 900px) { .p-projects .pr-grid { columns: 2; } }
+@media (max-width: 760px) {
+  .p-projects .pr-hero, .p-projects .pr-head, .p-projects .pr-sector, .p-projects .pr-theatre .wrap { grid-template-columns: 1fr; row-gap: 20px; }
+  .p-projects .pr-hero-img { grid-column: 1; grid-row: auto; margin-top: 40px; }
+  .p-projects .pr-sector figure, .p-projects .pr-sector:nth-of-type(odd) figure { order: 2; }
+  .p-projects .pr-theatre img { aspect-ratio: 16 / 9; }
+}
