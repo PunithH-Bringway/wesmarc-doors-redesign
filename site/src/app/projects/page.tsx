@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import Motion from "@/components/Motion";
 import SiteFooter from "@/components/SiteFooter";
-import SiteNav from "@/components/SiteNav";
 import { asset } from "@/lib/asset";
 import "../entrance.css";
 import "./projects.css";
@@ -39,7 +38,6 @@ export default function Projects() {
   return (
     <div className="p-entrance p-projects">
       <Motion />
-      <SiteNav />
 
       <main>
         <header className="pr-hero wrap">

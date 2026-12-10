@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import Logo from "@/components/Logo";
 import FinishesExplorer from "@/components/FinishesExplorer";
 import Motion from "@/components/Motion";
 import { asset } from "@/lib/asset";
@@ -18,17 +16,6 @@ export default function Finishes() {
   return (
     <div className="p-entrance p-finishes">
       <Motion />
-      <nav className="nav" aria-label="Main">
-        <Logo />
-        <ul>
-          <li><Link href="/doors/">Doors</Link></li>
-          <li><Link href="/finishes/" aria-current="page">Finishes</Link></li>
-          <li><Link href="/frames/">Frames</Link></li>
-          <li><Link href="/technology/">Technology</Link></li>
-          <li><Link href="/studios/">Studios</Link></li>
-          <li><Link href="/contact/">Enquire</Link></li>
-        </ul>
-      </nav>
 
       <main>
         <header className="f-hero wrap">

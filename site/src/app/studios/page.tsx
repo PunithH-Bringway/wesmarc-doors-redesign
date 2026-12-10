@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Motion from "@/components/Motion";
 import SiteFooter from "@/components/SiteFooter";
-import SiteNav from "@/components/SiteNav";
 import { asset } from "@/lib/asset";
 import "../entrance.css";
 import "./studios.css";
@@ -26,7 +25,6 @@ export default function Studios() {
   return (
     <div className="p-entrance p-studios">
       <Motion />
-      <SiteNav current="/studios/" />
 
       <main>
         <header className="st-hero">

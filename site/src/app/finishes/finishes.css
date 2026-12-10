@@ -5,7 +5,7 @@
 
 /* The door preview stays in view on desktop while the swatches scroll past. */
 .p-finishes .f-explorer { display: grid; grid-template-columns: 4fr 8fr; gap: clamp(24px, 5vw, 80px); align-items: start; padding-bottom: var(--gap); }
-.p-finishes .f-door { position: sticky; top: 32px; margin: 0; }
+.p-finishes .f-door { position: sticky; top: 96px; margin: 0; }
 .p-finishes .f-leaf {
   aspect-ratio: 900 / 2100; width: 100%; max-height: 78svh;
   background: var(--surface) center / cover no-repeat;

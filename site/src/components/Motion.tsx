@@ -30,6 +30,7 @@ export default function Motion() {
 
     return () => {
       cancelAnimationFrame(raf);
+      root.classList.remove("loaded"); // so the next page's entrance (e.g. Home's door shutter) plays again
       io.disconnect();
       removeEventListener("scroll", onScroll);
     };

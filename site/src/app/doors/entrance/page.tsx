@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import Logo from "@/components/Logo";
 import type { CSSProperties } from "react";
 import FinishPicker from "@/components/FinishPicker";
 import Motion from "@/components/Motion";
@@ -60,17 +58,6 @@ export default function Entrance() {
     <div className="p-entrance">
       <Motion />
       <header className="hero">
-        <nav className="nav" aria-label="Main">
-          <Logo />
-          <ul>
-            <li><Link href="/doors/" aria-current="page">Doors</Link></li>
-            <li><Link href="/#engineering">Engineering</Link></li>
-            <li><Link href="/frames/">Frames</Link></li>
-          <li><Link href="/technology/">Technology</Link></li>
-            <li><Link href="/studios/">Studios</Link></li>
-            <li><Link href="/contact/">Enquire</Link></li>
-          </ul>
-        </nav>
         <div className="txt">
           <h1 className="rise in">The Entrance</h1>
           <p className="rise hero-in" style={d(300)}>Our front door. A 45&nbsp;mm rebated leaf with five locking points, made to fit your wall.</p>

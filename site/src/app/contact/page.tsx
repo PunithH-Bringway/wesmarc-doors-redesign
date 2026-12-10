@@ -4,7 +4,6 @@ import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
 import Motion from "@/components/Motion";
 import SiteFooter from "@/components/SiteFooter";
-import SiteNav from "@/components/SiteNav";
 import { asset } from "@/lib/asset";
 import "../entrance.css";
 import "./contact.css";
@@ -26,7 +25,6 @@ export default function Contact() {
   return (
     <div className="p-entrance p-contact">
       <Motion />
-      <SiteNav />
 
       <main>
         <header className="ct-hero wrap">

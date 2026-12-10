@@ -3,7 +3,6 @@ import Image from "next/image";
 import LoopVideo from "@/components/LoopVideo";
 import Motion from "@/components/Motion";
 import SiteFooter from "@/components/SiteFooter";
-import SiteNav from "@/components/SiteNav";
 import { asset } from "@/lib/asset";
 import "../entrance.css";
 import "./careers.css";
@@ -26,7 +25,6 @@ export default function Careers() {
   return (
     <div className="p-entrance p-careers">
       <Motion />
-      <SiteNav />
 
       <main>
         <header className="ca-hero wrap">

@@ -61,3 +61,51 @@ h2 { font-size: var(--step-head); }
 /* Logo: a fixed height so all pages match; width follows the 516x150 artwork. */
 .mark { display: inline-block; line-height: 0; }
 .mark img { height: clamp(30px, 2.6vw, 38px); width: auto; }
+
+/* ---------- Site navigation (one instance, in the root layout) ---------- */
+.site-nav { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; gap: 24px; padding: 18px var(--m); view-transition-name: site-nav;
+  transition: transform 0.5s var(--ease), background-color 0.4s, padding 0.4s var(--ease); }
+.site-nav[data-state="solid"], .site-nav[data-state="hidden"] { background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); padding-block: 12px; }
+.site-nav[data-state="hidden"] { transform: translateY(-100%); }
+.site-nav .mark { margin-right: auto; }
+.site-nav ul { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 40px); list-style: none; }
+.site-nav ul a { position: relative; text-decoration: none; font-size: var(--step-small); padding-block: 6px; }
+/* Underline grows from the left on hover and stays on the current page. */
+.site-nav ul a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform 0.45s var(--ease); }
+.site-nav ul a:hover::after, .site-nav ul a[aria-current]::after { transform: scaleX(1); transform-origin: left; }
+.site-nav ul .site-nav-cta { padding: 10px 18px; background: var(--accent); color: var(--accent-ink); transition: background 0.25s; }
+.site-nav ul .site-nav-cta::after { display: none; }
+.site-nav ul .site-nav-cta:hover { background: #8f0e15; }
+.site-nav-menu { font: inherit; font-size: var(--step-small); background: none; border: 0; color: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; padding: 8px 0; }
+.site-nav-menu span { width: 22px; height: 7px; border-block: 1px solid currentColor; }
+
+.site-menu { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; border: 0; padding: 18px var(--m) 32px; background: var(--walnut); color: var(--walnut-ink);
+  display: none; grid-template-rows: auto 1fr auto; opacity: 0; transition: opacity 0.4s var(--ease), overlay 0.4s allow-discrete, display 0.4s allow-discrete; }
+.site-menu[open] { display: grid; opacity: 1; }
+@starting-style { .site-menu[open] { opacity: 0; } }
+.site-menu::backdrop { background: transparent; }
+.site-menu-top { display: flex; justify-content: space-between; align-items: center; }
+.site-menu ol { list-style: none; align-self: center; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--m); }
+.site-menu li { overflow: hidden; }
+.site-menu li a { display: inline-block; text-decoration: none; font: 500 clamp(2.4rem, 1rem + 4.6vw, 5.6rem) / 1.08 var(--display); letter-spacing: -0.03em;
+  transform: translateY(105%); transition: transform 0.8s var(--ease) calc(var(--i) * 40ms + 80ms), color 0.25s; }
+.site-menu[open] li a { transform: none; }
+@starting-style { .site-menu[open] li a { transform: translateY(105%); } }
+.site-menu li a:hover, .site-menu li a[aria-current] { color: #e0636a; }
+.site-menu-foot { display: flex; gap: 32px; flex-wrap: wrap; font-size: var(--step-small); color: var(--walnut-muted); }
+.site-menu-foot a { text-decoration: none; }
+.site-menu-foot a:hover { color: var(--walnut-ink); }
+
+@media (max-width: 1100px) { .site-nav ul { display: none; } }
+@media (max-width: 760px) { .site-menu ol { grid-template-columns: 1fr; } }
+
+/* ---------- Page transitions (React <ViewTransition name="page"> in the layout) ---------- */
+::view-transition-old(page) { animation: vt-out 0.35s var(--ease) both; }
+::view-transition-new(page) { animation: vt-in 0.7s var(--ease) 0.12s both; }
+::view-transition-group(site-nav) { animation: none; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-16px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(28px); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(page), ::view-transition-new(page) { animation-duration: 0.01ms; }
+  .site-menu, .site-menu li a { transition: none; }
+}

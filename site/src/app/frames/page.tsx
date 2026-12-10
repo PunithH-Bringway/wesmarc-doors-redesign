@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import Motion from "@/components/Motion";
 import SiteFooter from "@/components/SiteFooter";
-import SiteNav from "@/components/SiteNav";
 import WallSlider from "@/components/WallSlider";
 import { asset } from "@/lib/asset";
 import "../entrance.css";
@@ -35,7 +34,6 @@ export default function Frames() {
   return (
     <div className="p-entrance p-frames">
       <Motion />
-      <SiteNav current="/frames/" />
 
       <main>
         <header className="fr-hero wrap">

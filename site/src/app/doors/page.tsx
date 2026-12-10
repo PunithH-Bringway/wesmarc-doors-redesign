@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import DoorStage, { type Stage } from "@/components/DoorStage";
-import Logo from "@/components/Logo";
 import Motion from "@/components/Motion";
 import { asset } from "@/lib/asset";
 import "../entrance.css";
@@ -44,17 +43,6 @@ export default function Doors() {
   return (
     <div className="p-entrance p-doors">
       <Motion />
-      <nav className="nav" aria-label="Main">
-        <Logo />
-        <ul>
-          <li><Link href="/doors/" aria-current="page">Doors</Link></li>
-          <li><Link href="/finishes/">Finishes</Link></li>
-          <li><Link href="/frames/">Frames</Link></li>
-          <li><Link href="/technology/">Technology</Link></li>
-          <li><Link href="/studios/">Studios</Link></li>
-          <li><Link href="/contact/">Enquire</Link></li>
-        </ul>
-      </nav>
 
       <main>
         <header className="d-hero wrap">

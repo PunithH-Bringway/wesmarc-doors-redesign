@@ -1,11 +1,6 @@
 /* Scoped port of design/mockups/home/index.html. Page rules live under .p-home. */
 /* ---------- Hero: the door set into the name ---------- */
-.p-home .hero{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:24px var(--m)}
-.p-home .nav{display:flex;justify-content:space-between;align-items:center;font-size:var(--step-small)}
-.p-home .nav .mark{font-family:var(--display);font-size:20px;letter-spacing:.02em;text-decoration:none}
-.p-home .nav ul{display:flex;gap:clamp(16px,3vw,48px);list-style:none}
-.p-home .nav ul a{text-decoration:none;font-size:var(--step-small)}
-.p-home .nav ul a:hover{text-decoration:underline;text-underline-offset:.3em}
+.p-home .hero{min-height:100svh;display:grid;grid-template-rows:1fr auto;padding:96px var(--m) 24px}
 .p-home .name{align-self:center;display:flex;justify-content:center;align-items:flex-end;font-size:clamp(64px,16.5vw,300px);line-height:.8;letter-spacing:-.05em;white-space:nowrap}
 .p-home .name span{display:block}
 .p-home .doorway{position:relative;width:.4em;height:1.02em;margin:0 .06em .0em;background:var(--walnut);padding:.035em .035em 0;flex:none}
@@ -130,7 +125,6 @@
 }
 /* ---------- Phone ---------- */
 @media (max-width:760px){
-.p-home .nav ul li:not(:last-child){display:none}
 .p-home .name{flex-direction:column;align-items:center;font-size:19vw;line-height:.9}
 .p-home .doorway{width:34vw;height:58vw;margin:.1em 0;padding:6px 6px 0}
 .p-home .hero-foot{display:block}

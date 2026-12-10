@@ -1,10 +1,5 @@
 /* Scoped port of design/mockups/entrance/index.html. Page rules live under .p-entrance. */
 /* nav */
-.p-entrance .nav{position:absolute;inset:0 0 auto 0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:24px var(--m)}
-.p-entrance .nav .mark{font-family:var(--display);font-size:20px;text-decoration:none}
-.p-entrance .nav ul{display:flex;gap:clamp(16px,3vw,44px);list-style:none}
-.p-entrance .nav ul a{text-decoration:none;font-size:var(--step-small)}
-.p-entrance .nav ul a[aria-current]{text-decoration:underline;text-underline-offset:.3em}
 /* hero: name left, the door right, full height */
 .p-entrance .hero{min-height:100svh;display:grid;grid-template-columns:1fr 1fr}
 .p-entrance .hero .txt{display:flex;flex-direction:column;justify-content:flex-end;padding:120px var(--m) clamp(40px,6vw,80px)}
@@ -134,7 +129,6 @@
 
 }
 @media (max-width:760px){
-.p-entrance .nav ul li:not(:last-child){display:none}
 .p-entrance .hero{grid-template-columns:1fr;grid-template-rows:auto 56svh}
 .p-entrance .hero .txt{padding:96px var(--m) 32px;justify-content:flex-start}
 .p-entrance .hero h1{font-size:19vw}

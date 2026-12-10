@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import Motion from "@/components/Motion";
 import SiteFooter from "@/components/SiteFooter";
-import SiteNav from "@/components/SiteNav";
 import TechIndex from "@/components/TechIndex";
 import { asset } from "@/lib/asset";
 import "../entrance.css";
@@ -50,7 +49,6 @@ export default function Technology() {
   return (
     <div className="p-entrance p-tech">
       <Motion />
-      <SiteNav />
 
       <main>
         <header className="t-hero wrap">

@@ -3,7 +3,6 @@ import Image from "next/image";
 import LoopVideo from "@/components/LoopVideo";
 import Motion from "@/components/Motion";
 import SiteFooter from "@/components/SiteFooter";
-import SiteNav from "@/components/SiteNav";
 import { asset } from "@/lib/asset";
 import "../entrance.css";
 import "./about.css";
@@ -35,7 +34,6 @@ export default function About() {
   return (
     <div className="p-entrance p-about">
       <Motion />
-      <SiteNav />
 
       <main>
         <header className="a-hero">

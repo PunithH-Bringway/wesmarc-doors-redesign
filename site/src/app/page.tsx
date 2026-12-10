@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import Logo from "@/components/Logo";
 import LoopVideo from "@/components/LoopVideo";
 import type { CSSProperties } from "react";
 import DoorTabs from "@/components/DoorTabs";
@@ -31,16 +30,6 @@ export default function Home() {
     <div className="p-home">
       <Motion />
       <header className="hero">
-        <nav className="nav" aria-label="Main">
-          <Logo />
-          <ul>
-            <li><Link href="/doors/">Doors</Link></li>
-            <li><Link href="/technology/">Technology</Link></li>
-            <li><Link href="/frames/">Frames</Link></li>
-            <li><Link href="/studios/">Studios</Link></li>
-            <li><Link href="/contact/">Enquire</Link></li>
-          </ul>
-        </nav>
         <h1 className="name" aria-label="Wesmarc Super Doors">
           <span aria-hidden="true">WES</span>
           <span className="doorway shutter" aria-hidden="true">

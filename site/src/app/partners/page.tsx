@@ -4,7 +4,6 @@ import Link from "next/link";
 import Motion from "@/components/Motion";
 import PartnerFinder from "@/components/PartnerFinder";
 import SiteFooter from "@/components/SiteFooter";
-import SiteNav from "@/components/SiteNav";
 import { asset } from "@/lib/asset";
 import { CITIES } from "@/lib/partners";
 import "../entrance.css";
@@ -29,7 +28,6 @@ export default function Partners() {
   return (
     <div className="p-entrance p-partners">
       <Motion />
-      <SiteNav />
 
       <main>
         <header className="pa-hero wrap">

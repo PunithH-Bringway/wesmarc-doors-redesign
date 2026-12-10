@@ -7,7 +7,7 @@
 
 .p-partners .pa-find { padding-bottom: var(--gap); }
 .p-partners .pa-find h2 { font-size: clamp(2.6rem, 1.2rem + 4.4vw, 5.6rem); }
-.p-partners .pf-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 40px; position: sticky; top: 0; z-index: 2; padding-block: 14px; background: var(--bg); }
+.p-partners .pf-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 40px; position: sticky; top: 64px; z-index: 2; padding-block: 14px; background: var(--bg); }
 .p-partners .pf-chips button { font: inherit; font-size: var(--step-small); padding: 10px 16px; border: 1px solid var(--muted); border-radius: 999px; background: transparent; color: inherit; cursor: pointer; transition: background 0.2s, color 0.2s; }
 .p-partners .pf-chips button span { margin-left: 8px; color: var(--muted); }
 .p-partners .pf-chips button:hover { background: var(--surface); }
