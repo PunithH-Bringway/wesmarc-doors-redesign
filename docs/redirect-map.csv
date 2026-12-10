@@ -25,8 +25,8 @@ old_path,new_path,status,note
 /application-old/,/projects/,301,legacy
 /gallery/,/projects/,301,
 /factory/,/about/#megafactory,301,
-/events/,/about/#events,301,
-/exhibitions/,/about/#events,301,
+/events/,/about/,301,no events content yet
+/exhibitions/,/about/,301,no events content yet
 /studio/,/studios/,301,
 /wesmarcdoors360/,/studios/#tours,301,360 tours kept as embeds
 /store-locator/,/partners/,301,

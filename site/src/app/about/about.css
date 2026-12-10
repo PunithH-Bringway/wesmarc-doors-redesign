@@ -1,0 +1,51 @@
+/* /about/ page. Nav, visit, footer from entrance.css; LoopVideo sizing below. */
+.p-about .a-hero .wrap { padding-top: clamp(110px, 12vw, 170px); padding-bottom: clamp(40px, 5vw, 72px); display: grid; grid-template-columns: 7fr 5fr; column-gap: clamp(24px, 5vw, 80px); align-items: end; }
+.p-about .a-hero h1 { grid-column: 1 / -1; margin-bottom: 28px; font-size: clamp(2.6rem, 0.6rem + 6vw, 7rem); letter-spacing: -0.045em; line-height: 0.92; }
+.p-about .a-hero .btn { grid-column: 1; margin-top: 28px; justify-self: start; }
+
+.p-about .a-hero p { font-size: var(--step-lead); line-height: 1.4; max-width: 34ch; }
+.p-about .a-hero-img { width: 100%; height: auto; aspect-ratio: 2000 / 583; object-fit: cover; }
+
+.p-about .a-story { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 6vw, 112px); align-items: center; padding-block: var(--gap); }
+.p-about .a-story figure { margin: 0; }
+.p-about .a-story img { width: 100%; height: auto; aspect-ratio: 1024 / 944; object-fit: cover; }
+.p-about blockquote { margin: 0; }
+.p-about blockquote .a-pull { font: 500 clamp(1.7rem, 1rem + 2vw, 3rem) / 1.15 var(--display); letter-spacing: -0.02em; }
+.p-about blockquote p + p { margin-top: 24px; max-width: 46ch; }
+.p-about blockquote footer { all: unset; display: block; margin-top: 28px; color: var(--muted); }
+
+.p-about .a-lead { display: grid; grid-template-columns: 8fr 4fr; gap: clamp(32px, 6vw, 112px); align-items: end; padding-bottom: var(--gap); }
+.p-about .a-lead h2 { font-size: clamp(2.2rem, 1.2rem + 3.2vw, 4.6rem); }
+.p-about .a-lead p { margin-top: 28px; max-width: 46ch; }
+.p-about .a-lead figure { margin: 0; }
+.p-about .a-lead img { width: 100%; height: auto; }
+.p-about .a-lead figcaption { margin-top: 12px; font-size: var(--step-small); color: var(--muted); }
+
+.p-about .a-factory { background: var(--walnut); color: var(--walnut-ink); padding-top: var(--gap); padding-bottom: 12px; }
+.p-about .a-factory-t { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; align-items: end; padding-bottom: clamp(40px, 5vw, 72px); }
+.p-about .a-factory h2 { grid-column: 1 / 8; font-size: clamp(2.5rem, 1.4rem + 4vw, 5.5rem); }
+.p-about .a-factory-t p { grid-column: 8 / 13; max-width: 34ch; color: var(--walnut-muted); }
+.p-about .a-factory video { width: 100%; height: min(80svh, 760px); object-fit: cover; }
+.p-about .a-line { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 12px 12px 0; }
+.p-about .a-line img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+
+.p-about .a-team { padding-block: var(--gap); }
+.p-about .a-team h2 { font-size: clamp(2.6rem, 1.2rem + 4.4vw, 5.6rem); }
+.p-about .a-team > img { margin-top: 48px; width: 100%; height: auto; }
+.p-about .a-team dl { margin-top: 56px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 40px 32px; }
+.p-about .a-team dt { font: 500 clamp(1.3rem, 1rem + 0.8vw, 1.75rem) / 1.1 var(--display); }
+.p-about .a-team dd { margin: 12px 0 0; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .p-about .a-team dl { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 760px) {
+  .p-about .a-hero .wrap, .p-about .a-story, .p-about .a-lead { grid-template-columns: 1fr; row-gap: 24px; }
+  .p-about .a-hero-img { aspect-ratio: 4 / 3; }
+  .p-about .a-lead figure { max-width: 60%; }
+  .p-about .a-factory h2, .p-about .a-factory-t p { grid-column: 1 / -1; }
+  .p-about .a-factory-t p { margin-top: 20px; }
+  .p-about .a-line { grid-template-columns: 1fr 1fr; }
+  .p-about .a-team dl { grid-template-columns: 1fr; }
+}
+.p-about .cities span { overflow-wrap: anywhere; }
