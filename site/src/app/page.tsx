@@ -168,7 +168,7 @@ export default function Home() {
             <li><a href="https://api.whatsapp.com/send?phone=919880918981">WhatsApp</a></li>
           </ul>
         </div>
-        <div className="legal"><span>© 2026 Wesmarc Doors Technik Pvt Ltd</span><span><Link href="/about/">About Wesmarc</Link> · <Link href="/projects/">Rooms</Link> · <a href="#">Privacy</a> · <a href="#">Terms</a></span></div>
+        <div className="legal"><span>© 2026 Wesmarc Doors Technik Pvt Ltd</span><span><Link href="/about/">About Wesmarc</Link> · <Link href="/projects/">Rooms</Link> · <Link href="/careers/">Careers</Link> · <a href="#">Privacy</a> · <a href="#">Terms</a></span></div>
         <div className="big" aria-hidden="true">WESMARC</div>
       </footer>
     </div>

@@ -1,0 +1,33 @@
+/* /careers/ page. Nav, visit, footer from entrance.css. */
+.p-careers .ca-hero { padding-top: clamp(110px, 12vw, 170px); padding-bottom: var(--gap); display: grid; grid-template-columns: 6fr 6fr; gap: clamp(24px, 5vw, 80px); align-items: end; }
+.p-careers .ca-hero h1 { font-size: clamp(2.8rem, 0.6rem + 5.6vw, 6.5rem); letter-spacing: -0.045em; line-height: 0.92; }
+.p-careers .ca-hero p { margin-top: 28px; font-size: var(--step-lead); line-height: 1.4; max-width: 34ch; }
+.p-careers .ca-hero .btn { margin-top: 32px; }
+.p-careers .ca-hero img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+
+.p-careers .ca-areas { padding-bottom: var(--gap); }
+.p-careers .ca-areas h2, .p-careers .ca-film h2 { font-size: clamp(2.6rem, 1.2rem + 4.4vw, 5.6rem); }
+.p-careers .ca-areas ul { list-style: none; margin-top: 48px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.p-careers .ca-areas a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 24px; background: var(--surface); text-decoration: none; font: 500 clamp(1.2rem, 1rem + 0.6vw, 1.6rem) / 1.1 var(--display); transition: background 0.25s, color 0.25s; }
+.p-careers .ca-areas a:hover { background: var(--walnut); color: var(--walnut-ink); }
+.p-careers .ca-areas a span:last-child { transition: transform 0.3s var(--ease); }
+.p-careers .ca-areas a:hover span:last-child { transform: translateX(4px); }
+.p-careers .ca-note { margin-top: 28px; color: var(--muted); }
+
+.p-careers .ca-film { background: var(--walnut); color: var(--walnut-ink); padding-bottom: var(--gap); }
+.p-careers .ca-film video { width: 100%; height: min(78svh, 740px); object-fit: cover; }
+.p-careers .ca-film .wrap { padding-top: clamp(40px, 5vw, 72px); }
+.p-careers .ca-film h2 { max-width: 16ch; }
+
+.p-careers .ca-places { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(24px, 4vw, 64px); align-items: start; padding-block: var(--gap); }
+.p-careers .ca-places figure { margin: 0; }
+.p-careers .ca-places figure:last-child { margin-top: clamp(60px, 12vw, 200px); }
+.p-careers .ca-places img { width: 100%; height: auto; }
+.p-careers .ca-places figcaption { margin-top: 18px; max-width: 40ch; color: var(--muted); }
+.p-careers .ca-places b { display: block; margin-bottom: 8px; color: var(--ink); font: 500 clamp(1.5rem, 1rem + 1.4vw, 2.25rem) / 1.1 var(--display); }
+
+@media (max-width: 900px) { .p-careers .ca-areas ul { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) {
+  .p-careers .ca-hero, .p-careers .ca-places { grid-template-columns: 1fr; }
+  .p-careers .ca-places figure:last-child { margin-top: 0; }
+}
