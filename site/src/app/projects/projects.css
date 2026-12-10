@@ -35,3 +35,12 @@
   .p-projects .pr-sector figure, .p-projects .pr-sector:nth-of-type(odd) figure { order: 2; }
   .p-projects .pr-theatre img { aspect-ratio: 16 / 9; }
 }
+
+/* The theatre photo drifts slower than the page (parallax). */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .p-projects .pr-theatre { overflow: hidden; }
+    .p-projects .pr-theatre > img { animation: pr-drift linear both; animation-timeline: view(); animation-range: cover; }
+  }
+}
+@keyframes pr-drift { from { transform: translateY(-8%) scale(1.16); } to { transform: translateY(8%) scale(1.16); } }

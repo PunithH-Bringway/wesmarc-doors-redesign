@@ -27,6 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Smooth wheel scrolling; Lenis turns itself off for prefers-reduced-motion. anchors: in-page links glide too. */}
         <ReactLenis root options={{ autoRaf: true, lerp: 0.09, anchors: { offset: -80 }, stopInertiaOnNavigate: true }} />
         <SiteNav />
+        <div className="site-progress" aria-hidden="true" />
         {/* Page changes cross-fade with a short rise (globals.css: ::view-transition-*). The nav sits outside, so it never moves. */}
         <ViewTransition name="page">{children}</ViewTransition>
       </body>

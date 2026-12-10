@@ -75,13 +75,18 @@ export default function About() {
             <p className="rise">German-designed and robotic: every leaf is machined, edged, pressed and wrapped under one roof. Visitors are welcome.</p>
           </div>
           <LoopVideo src="/video/factory.mp4" small="/video/factory-sm.mp4" poster="/video/factory-poster.webp" label="Veneer being edged and wrapped on the automated line" />
-          <ul className="a-line">
-            {LINE.map((p, n) => (
-              <li key={p.src} className="rise" style={{ ["--d" as string]: `${(n % 3) * 70}ms` }}>
-                <Image src={asset(`/img/about/${p.src}.webp`)} width={p.w} height={p.h} sizes="(max-width: 760px) 50vw, 33vw" alt={p.alt} />
-              </li>
-            ))}
-          </ul>
+          {/* On wide screens the line pins and slides sideways as you scroll (about.css). */}
+          <div className="a-line-pin">
+            <div className="a-line-stick">
+              <ul className="a-line">
+                {LINE.map((p, n) => (
+                  <li key={p.src} className="rise" style={{ ["--d" as string]: `${(n % 3) * 70}ms` }}>
+                    <Image src={asset(`/img/about/${p.src}.webp`)} width={p.w} height={p.h} sizes="(max-width: 760px) 50vw, 50vw" alt={p.alt} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </section>
 
         <section className="a-team wrap" aria-labelledby="team-h">

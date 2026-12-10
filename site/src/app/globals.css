@@ -109,3 +109,19 @@ h2 { font-size: var(--step-head); }
   ::view-transition-old(page), ::view-transition-new(page) { animation-duration: 0.01ms; }
   .site-menu, .site-menu li a { transition: none; }
 }
+
+/* ---------- Scroll-driven motion (CSS only; browsers without animation-timeline show everything static) ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Reading progress: a red hairline across the top of the window. */
+    .site-progress { position: fixed; inset: 0 0 auto; height: 2px; z-index: 60; background: var(--accent); transform-origin: left; pointer-events: none;
+      animation: sd-progress linear both; animation-timeline: scroll(root); }
+    /* Photos open like a door as they come into view: the frame widens while the picture settles. Heroes are already in view, so they keep their own entrance. */
+    :is(img.rise, .rise > img, figure > img, li.rise img):not(.hero-in, [fetchpriority="high"]) {
+      animation: sd-open linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+  }
+}
+@keyframes sd-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes sd-open { from { clip-path: inset(10% 8% 10% 8%); scale: 1.14; } to { clip-path: inset(0); scale: 1; } }
+/* The opening zoom scales photos past their box for a moment; clip it at the window edge (clip keeps position: sticky working). */
+.p-home, .p-entrance { overflow-x: clip; }

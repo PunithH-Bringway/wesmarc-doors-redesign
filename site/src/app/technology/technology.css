@@ -14,7 +14,7 @@
 .p-tech .t-index a[aria-current], .p-tech .t-index a:hover { color: var(--ink); }
 .p-tech .t-index a[aria-current]::before { transform: scale(1); }
 
-.p-tech .t-item { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(24px, 4vw, 64px); align-items: center; padding-block: clamp(40px, 5vw, 72px); scroll-margin-top: 24px; }
+.p-tech .t-item { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(24px, 4vw, 64px); align-items: center; padding-block: clamp(40px, 5vw, 72px); scroll-margin-top: 96px; }
 .p-tech .t-item img { width: 100%; height: auto; aspect-ratio: 466 / 800; max-height: 72svh; object-fit: cover; }
 .p-tech .t-item h2 { font-size: clamp(2.2rem, 1.2rem + 3vw, 4.2rem); letter-spacing: -0.03em; }
 .p-tech .t-name { margin-top: 14px; color: var(--muted); }
@@ -30,3 +30,15 @@
   .p-tech .t-hero, .p-tech .t-item { grid-template-columns: 1fr; }
   .p-tech .t-item img { aspect-ratio: 4 / 5; }
 }
+
+/* The index fills with a red line as you read down through the nine. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .p-tech .t-body { view-timeline: --tech block; }
+    .p-tech .t-index ol { position: relative; }
+    .p-tech .t-index ol::after { content: ""; position: absolute; left: 3px; top: 0; bottom: 0; width: 2px; background: var(--accent); transform-origin: top; z-index: -1;
+      animation: t-fill linear both; animation-timeline: --tech; animation-range: contain 0% contain 100%; }
+    .p-tech .t-index ol::before { content: ""; position: absolute; left: 3px; top: 0; bottom: 0; width: 2px; background: var(--surface); z-index: -1; }
+  }
+}
+@keyframes t-fill { from { transform: scaleY(0); } to { transform: scaleY(1); } }

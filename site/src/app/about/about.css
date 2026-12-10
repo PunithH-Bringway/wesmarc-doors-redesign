@@ -49,3 +49,16 @@
   .p-about .a-team dl { grid-template-columns: 1fr; }
 }
 .p-about .cities span { overflow-wrap: anywhere; }
+
+/* The line pins and slides sideways while you scroll down through it. */
+@supports (animation-timeline: view()) {
+  @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+    .p-about .a-line-pin { height: 360svh; view-timeline: --line block; }
+    .p-about .a-line-stick { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; align-items: center; }
+    .p-about .a-line { display: flex; flex: none; width: max-content; gap: 16px; padding: 0 var(--m);
+      animation: a-line-x linear both; animation-timeline: --line; animation-range: contain 0% contain 100%; }
+    .p-about .a-line li { flex: none; }
+    .p-about .a-line img { width: auto; height: 72svh; }
+  }
+}
+@keyframes a-line-x { to { transform: translateX(calc(-100% + 100vw)); } }
