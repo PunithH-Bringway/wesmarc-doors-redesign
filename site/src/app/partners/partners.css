@@ -1,0 +1,45 @@
+/* /partners/ page. Nav, visit, footer from entrance.css. */
+.p-partners .pa-hero { padding-top: clamp(110px, 12vw, 170px); padding-bottom: var(--gap); display: grid; grid-template-columns: 7fr 5fr; gap: clamp(24px, 5vw, 80px); align-items: end; }
+.p-partners .pa-hero h1 { font-size: clamp(3rem, 0.6rem + 7vw, 8rem); letter-spacing: -0.045em; line-height: 0.9; }
+.p-partners .pa-hero p { margin-top: 28px; font-size: var(--step-lead); line-height: 1.4; max-width: 34ch; }
+.p-partners .pa-hero .btn { margin-top: 32px; }
+.p-partners .pa-hero img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+
+.p-partners .pa-find { padding-bottom: var(--gap); }
+.p-partners .pa-find h2 { font-size: clamp(2.6rem, 1.2rem + 4.4vw, 5.6rem); }
+.p-partners .pf-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 40px; position: sticky; top: 0; z-index: 2; padding-block: 14px; background: var(--bg); }
+.p-partners .pf-chips button { font: inherit; font-size: var(--step-small); padding: 10px 16px; border: 1px solid var(--muted); border-radius: 999px; background: transparent; color: inherit; cursor: pointer; transition: background 0.2s, color 0.2s; }
+.p-partners .pf-chips button span { margin-left: 8px; color: var(--muted); }
+.p-partners .pf-chips button:hover { background: var(--surface); }
+.p-partners .pf-chips button[aria-pressed="true"] { background: var(--walnut); border-color: var(--walnut); color: var(--walnut-ink); }
+.p-partners .pf-chips button[aria-pressed="true"] span { color: var(--walnut-muted); }
+
+.p-partners .pf-city { margin-top: 56px; }
+.p-partners .pf-city h3 { font: 500 clamp(1.8rem, 1.2rem + 1.6vw, 2.75rem) / 1 var(--display); letter-spacing: -0.02em; }
+.p-partners .pf-head { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.p-partners .pf-head p { color: var(--muted); }
+.p-partners .pf-city ul { list-style: none; margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 40px; }
+.p-partners .pf-city li { display: flex; flex-direction: column; }
+.p-partners .pf-city li b { font-weight: 500; font-size: 1.125rem; }
+.p-partners .pf-city li p { margin-top: 8px; flex: 1; max-width: 36ch; }
+.p-partners .pf-city li .link { margin-top: 12px; align-self: start; }
+
+.p-partners .pa-pics { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 var(--m) var(--gap); }
+.p-partners .pa-pics img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+
+@media (max-width: 900px) { .p-partners .pf-city ul { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) {
+  .p-partners .pa-hero { grid-template-columns: 1fr; }
+  .p-partners .pf-city ul { grid-template-columns: 1fr; }
+  .p-partners .pf-chips { position: static; }
+  .p-partners .pa-pics { grid-template-columns: 1fr; }
+}
+
+.p-partners .pa-range { padding-bottom: var(--gap); }
+.p-partners .pa-range h2 { font-size: clamp(2.2rem, 1.2rem + 3vw, 4rem); max-width: 18ch; }
+.p-partners .pa-range ul { list-style: none; margin-top: 48px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 3vw, 48px); align-items: end; }
+.p-partners .pa-range a { display: block; text-decoration: none; }
+.p-partners .pa-range img { height: min(46svh, 420px); width: auto; margin-inline: auto; filter: drop-shadow(0 18px 20px rgb(40 26 14 / 0.18)); transition: transform 0.5s var(--ease); }
+.p-partners .pa-range a:hover img { transform: translateY(-6px); }
+.p-partners .pa-range span { display: block; margin-top: 16px; text-align: center; }
+@media (max-width: 760px) { .p-partners .pa-range ul { grid-template-columns: 1fr 1fr; row-gap: 32px; } .p-partners .pa-range img { height: 34svh; } }
