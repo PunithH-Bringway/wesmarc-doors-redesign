@@ -1,0 +1,32 @@
+/* /studios/ page. Nav, visit, footer from entrance.css. */
+.p-studios .st-hero-t { padding-top: clamp(110px, 12vw, 170px); padding-bottom: clamp(40px, 5vw, 72px); display: grid; grid-template-columns: 7fr 5fr; column-gap: clamp(24px, 5vw, 80px); align-items: end; }
+.p-studios .st-hero h1 { font-size: clamp(3rem, 0.6rem + 7vw, 8rem); letter-spacing: -0.045em; line-height: 0.9; max-width: 9ch; grid-row: 1 / 3; }
+.p-studios .st-hero p { font-size: var(--step-lead); line-height: 1.4; max-width: 34ch; }
+.p-studios .st-hero .btn { margin-top: 28px; justify-self: start; }
+.p-studios .st-hero-img { width: 100%; height: min(78svh, 760px); object-fit: cover; }
+
+.p-studios .st-list { padding-block: var(--gap); }
+.p-studios .st-list h2 { font-size: clamp(2.6rem, 1.2rem + 4.4vw, 5.6rem); }
+.p-studios .st-list ol { list-style: none; margin-top: 56px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px 40px; }
+.p-studios .st-list h3 { font: 500 clamp(1.8rem, 1.2rem + 1.6vw, 2.75rem) / 1 var(--display); letter-spacing: -0.02em; }
+.p-studios .st-list .st-kind { margin-top: 10px; font-size: var(--step-small); color: var(--muted); }
+.p-studios .st-list .st-kind + p { margin-top: 14px; }
+.p-studios .st-list p { margin-top: 18px; max-width: 30ch; }
+.p-studios .st-list .link { display: inline-block; margin-top: 14px; }
+
+.p-studios .st-pics { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 var(--m) var(--gap); }
+.p-studios .st-pics img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.p-studios .st-pics figure { grid-column: 1 / -1; margin: 0; }
+.p-studios .st-pics figure img { aspect-ratio: 2048 / 597; }
+.p-studios .st-pics figcaption { margin-top: 14px; font-size: var(--step-small); color: var(--muted); }
+
+@media (max-width: 900px) {
+  .p-studios .st-list ol { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 760px) {
+  .p-studios .st-hero-t { grid-template-columns: 1fr; row-gap: 24px; }
+  .p-studios .st-hero h1 { grid-row: auto; }
+  .p-studios .st-hero-img { height: 56svh; }
+  .p-studios .st-list ol, .p-studios .st-pics { grid-template-columns: 1fr; }
+  .p-studios .st-pics figure img { aspect-ratio: 4 / 3; }
+}

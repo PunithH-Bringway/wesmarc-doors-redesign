@@ -65,8 +65,8 @@ export default function Entrance() {
           <ul>
             <li><Link href="/doors/" aria-current="page">Doors</Link></li>
             <li><Link href="/#engineering">Engineering</Link></li>
-            <li><Link href="/#wall">Frames</Link></li>
-            <li><Link href="/#studio">Studios</Link></li>
+            <li><Link href="/frames/">Frames</Link></li>
+            <li><Link href="/studios/">Studios</Link></li>
             <li><a href="#visit">Enquire</a></li>
           </ul>
         </nav>

@@ -23,8 +23,8 @@ export default function Finishes() {
         <ul>
           <li><Link href="/doors/">Doors</Link></li>
           <li><Link href="/finishes/" aria-current="page">Finishes</Link></li>
-          <li><Link href="/#wall">Frames</Link></li>
-          <li><Link href="/doors/entrance/#visit">Studios</Link></li>
+          <li><Link href="/frames/">Frames</Link></li>
+          <li><Link href="/studios/">Studios</Link></li>
           <li><a href="#visit">Enquire</a></li>
         </ul>
       </nav>

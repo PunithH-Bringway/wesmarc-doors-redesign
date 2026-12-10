@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Logo from "@/components/Logo";
+import LoopVideo from "@/components/LoopVideo";
 import type { CSSProperties } from "react";
 import DoorTabs from "@/components/DoorTabs";
 import Motion from "@/components/Motion";
@@ -35,8 +36,8 @@ export default function Home() {
           <ul>
             <li><Link href="/doors/">Doors</Link></li>
             <li><a href="#engineering">Engineering</a></li>
-            <li><a href="#wall">Frames</a></li>
-            <li><a href="#studio">Studios</a></li>
+            <li><Link href="/frames/">Frames</Link></li>
+            <li><Link href="/studios/">Studios</Link></li>
             <li><a href="#studio">Enquire</a></li>
           </ul>
         </nav>
@@ -111,6 +112,15 @@ export default function Home() {
               <Image className="rise" src={`${IMG}/hw-Security-bolts.jpg`} width={466} height={800} sizes="(max-width: 760px) 60vw, 30vw"
                 alt="Security locking bolts on the edge of a door leaf" />
             </div>
+          </div>
+        </section>
+
+        <section className="film" aria-labelledby="film-h">
+          <LoopVideo src="/video/factory.mp4" small="/video/factory-sm.mp4" poster="/video/factory-poster.webp"
+            label="Wesmarc's factory: veneer being edged and wrapped on the automated line" />
+          <div className="film-t wrap">
+            <h2 id="film-h" className="rise">Made in Bommasandra.</h2>
+            <p className="rise" style={d(80)}>Every leaf is cut, pressed, edged and wrapped on one automated line, in a 2,00,000 sq ft factory outside Bengaluru.</p>
           </div>
         </section>
 
