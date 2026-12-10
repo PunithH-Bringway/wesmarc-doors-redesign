@@ -38,7 +38,7 @@ export default function Home() {
             <li><Link href="/technology/">Technology</Link></li>
             <li><Link href="/frames/">Frames</Link></li>
             <li><Link href="/studios/">Studios</Link></li>
-            <li><a href="#studio">Enquire</a></li>
+            <li><Link href="/contact/">Enquire</Link></li>
           </ul>
         </nav>
         <h1 className="name" aria-label="Wesmarc Super Doors">
@@ -159,7 +159,7 @@ export default function Home() {
         <div className="grid">
           <div style={{ gridColumn: "1/8" }}>
             <h2 id="foot-h" className="inv">Start with your&nbsp;doorway.</h2>
-            <a className="btn" href="mailto:namaste@wesmarcdoors.com?subject=Enquiry">Enquire</a>
+            <Link className="btn" href="/contact/">Enquire</Link>
           </div>
           <ul className="soc">
             <li><a href="https://www.instagram.com/wesmarcsuperdoors/">Instagram</a></li>

@@ -12,7 +12,7 @@ export default function SiteNav({ current }: { current?: string }) {
         {LINKS.map(([href, label]) => (
           <li key={href}><Link href={href} aria-current={href === current ? "page" : undefined}>{label}</Link></li>
         ))}
-        <li><a href="#visit">Enquire</a></li>
+        <li><Link href="/contact/">Enquire</Link></li>
       </ul>
     </nav>
   );
