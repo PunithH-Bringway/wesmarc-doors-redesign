@@ -1,0 +1,61 @@
+/* /doors/ page. Nav, buttons, visit and footer come from entrance.css via .p-entrance. */
+.p-doors .d-hero { padding-top: clamp(120px, 13vw, 190px); padding-bottom: clamp(72px, 9vw, 140px); display: grid; gap: clamp(40px, 5vw, 80px); }
+.p-doors .d-hero h1 { font-size: clamp(3rem, 0.5rem + 8vw, 9rem); letter-spacing: -0.045em; line-height: 0.88; }
+
+/* The four doors standing side by side, each a link to its section. */
+.p-doors .d-lineup { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 2vw, 32px); align-items: end; }
+.p-doors .d-lineup a { display: block; text-decoration: none; }
+.p-doors .d-lineup img { width: 100%; height: clamp(220px, 30vw, 420px); object-fit: contain; object-position: bottom; filter: drop-shadow(0 18px 22px rgb(40 26 14 / 0.18)); transition: transform 0.5s var(--ease); }
+.p-doors .d-lineup a:hover img, .p-doors .d-lineup a:focus-visible img { transform: translateY(-8px); }
+.p-doors .d-lineup span { display: block; margin-top: 18px; font-size: var(--step-small); }
+
+.p-doors .d-row { display: grid; grid-template-columns: 6fr 5fr; gap: clamp(32px, 6vw, 112px); align-items: center; padding: clamp(72px, 9vw, 150px) var(--m); }
+.p-doors .d-row:nth-of-type(even) { background: var(--surface); }
+.p-doors .d-row:nth-of-type(even) .d-stage { order: 2; }
+
+/* The stage: the door stands on a soft floor shadow; finishes cross-fade. */
+.p-doors .d-stage { display: grid; grid-template-columns: 1fr auto; gap: clamp(20px, 3vw, 48px); align-items: end; }
+.p-doors .d-door { position: relative; height: min(72svh, 680px); max-width: 100%; justify-self: center; }
+.p-doors .d-door img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 22px 24px rgb(40 26 14 / 0.2)); opacity: 0; transform: scale(0.985); transition: opacity 0.9s var(--ease), transform 1.2s var(--ease); z-index: 1; }
+.p-doors .d-door img.on { opacity: 1; transform: none; }
+
+.p-doors .d-pick { display: grid; gap: 14px; justify-items: start; }
+.p-doors .d-now { font: 500 var(--step-lead) / 1.2 var(--display); min-height: 1.2em; }
+.p-doors .d-pick ul { list-style: none; display: grid; grid-template-columns: repeat(2, 44px); gap: 10px; }
+.p-doors .d-pick button { position: relative; display: block; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; overflow: hidden; cursor: pointer; background: none; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12); }
+.p-doors .d-pick button img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.p-doors .d-pick button[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 3px; }
+/* Auto-play progress: a line fills under the swatches, once per finish. */
+.p-doors .d-prog { display: block; width: 98px; height: 2px; background: rgb(0 0 0 / 0.12); overflow: hidden; }
+.p-doors .d-prog.run::before { content: ""; display: block; height: 100%; background: var(--ink); transform: scaleX(0); transform-origin: left; animation: d-fill var(--t) linear forwards; }
+@keyframes d-fill { to { transform: scaleX(1); } }
+
+.p-doors .d-series { margin-top: 14px; color: var(--muted); }
+.p-doors .d-copy h2 { font-size: clamp(2.6rem, 1.2rem + 4.4vw, 5.6rem); letter-spacing: -0.035em; }
+.p-doors .d-lead { margin-top: 24px; font-size: var(--step-lead); line-height: 1.4; max-width: 30ch; }
+.p-doors .d-points { margin-top: 32px; list-style: none; display: grid; gap: 14px; max-width: 42ch; }
+.p-doors .d-points li { padding-left: 22px; position: relative; }
+.p-doors .d-points li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 8px; height: 8px; border-radius: 50%; background: #d60928; }
+.p-doors .d-sizes { margin-top: 32px; display: flex; gap: 40px; }
+.p-doors .d-sizes dt { font-size: var(--step-small); color: var(--muted); }
+.p-doors .d-sizes dd { margin: 4px 0 0; font-weight: 500; }
+.p-doors .d-copy .btn { margin-top: 36px; }
+
+@media (max-width: 900px) {
+  .p-doors .d-hero, .p-doors .d-row { grid-template-columns: 1fr; }
+  .p-doors .d-row:nth-of-type(even) .d-stage { order: 0; }
+  .p-doors .d-door { height: min(58svh, 520px); }
+}
+@media (max-width: 560px) {
+  .p-doors .d-prog { width: 290px; }
+  .p-doors .d-lineup { gap: 10px; }
+  .p-doors .d-lineup img { height: 180px; }
+  .p-doors .d-lineup span { font-size: 0.875rem; }
+  .p-doors .d-stage { grid-template-columns: 1fr; justify-items: center; }
+  .p-doors .d-pick { justify-items: center; }
+  .p-doors .d-pick ul { grid-template-columns: repeat(6, 40px); }
+  .p-doors .d-pick button { width: 40px; height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .p-doors .d-door img, .p-doors .d-lineup img { transition: none; }
+}

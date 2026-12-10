@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import Logo from "@/components/Logo";
 import FinishesExplorer from "@/components/FinishesExplorer";
 import Motion from "@/components/Motion";
 import { asset } from "@/lib/asset";
@@ -18,9 +19,9 @@ export default function Finishes() {
     <div className="p-entrance p-finishes">
       <Motion />
       <nav className="nav" aria-label="Main">
-        <Link className="mark" href="/">Wesmarc</Link>
+        <Logo />
         <ul>
-          <li><Link href="/#doors">Doors</Link></li>
+          <li><Link href="/doors/">Doors</Link></li>
           <li><Link href="/finishes/" aria-current="page">Finishes</Link></li>
           <li><Link href="/#wall">Frames</Link></li>
           <li><Link href="/doors/entrance/#visit">Studios</Link></li>

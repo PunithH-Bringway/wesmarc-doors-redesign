@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import Logo from "@/components/Logo";
 import type { CSSProperties } from "react";
 import DoorTabs from "@/components/DoorTabs";
 import Motion from "@/components/Motion";
@@ -30,9 +31,9 @@ export default function Home() {
       <Motion />
       <header className="hero">
         <nav className="nav" aria-label="Main">
-          <Link className="mark" href="/">Wesmarc</Link>
+          <Logo />
           <ul>
-            <li><a href="#doors">Doors</a></li>
+            <li><Link href="/doors/">Doors</Link></li>
             <li><a href="#engineering">Engineering</a></li>
             <li><a href="#wall">Frames</a></li>
             <li><a href="#studio">Studios</a></li>

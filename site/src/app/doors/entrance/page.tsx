@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import Logo from "@/components/Logo";
 import type { CSSProperties } from "react";
 import FinishPicker from "@/components/FinishPicker";
 import Motion from "@/components/Motion";
@@ -60,9 +61,9 @@ export default function Entrance() {
       <Motion />
       <header className="hero">
         <nav className="nav" aria-label="Main">
-          <Link className="mark" href="/">Wesmarc</Link>
+          <Logo />
           <ul>
-            <li><Link href="/#doors" aria-current="page">Doors</Link></li>
+            <li><Link href="/doors/" aria-current="page">Doors</Link></li>
             <li><Link href="/#engineering">Engineering</Link></li>
             <li><Link href="/#wall">Frames</Link></li>
             <li><Link href="/#studio">Studios</Link></li>

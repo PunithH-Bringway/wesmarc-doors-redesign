@@ -57,3 +57,7 @@ h2 { font-size: var(--step-head); }
 .link { text-decoration: underline; text-underline-offset: 0.28em; text-decoration-thickness: 1px; transition: color 0.2s; }
 .link:hover { color: var(--accent); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Logo: a fixed height so all pages match; width follows the 516x150 artwork. */
+.mark { display: inline-block; line-height: 0; }
+.mark img { height: clamp(30px, 2.6vw, 38px); width: auto; }
