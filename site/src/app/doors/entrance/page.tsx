@@ -17,10 +17,10 @@ const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 const IMG = asset("/img/entrance");
 
 const CLOSE_UPS = [
-  { cls: "c1", img: "hw-Mortise-lock.jpg", alt: "Mortise lock and euro cylinder in the edge of an oak door", t: <>Mortise lock to EN&nbsp;12209</>, s: "Brass euro cylinder, six pins, five keys." },
-  { cls: "c2", img: "hw-Security-bolts.jpg", alt: "Security locking bolts along the edge of the door leaf", t: "Security bolts", s: "Hidden in the edge, thrown with one turn of the key." },
-  { cls: "c3", img: "hw-Striker-plate.jpg", alt: "Rounded steel striker plate in the frame", t: "Rounded striker", s: "1.5 mm stainless steel over 2 mm steel plate." },
-  { cls: "c4", img: "hw-Acoustic-seal.jpg", alt: "Acoustic seal set into the frame rebate", t: "Acoustic seal", s: "Co-extruded, all the way around." },
+  { cls: "c1", img: "c1-lock.webp", w: 1200, h: 1500, alt: "Mortise lock, euro cylinder and steel striker on the edge of a walnut door", t: <>Mortise lock to EN&nbsp;12209</>, s: "Brass euro cylinder, six pins, five keys." },
+  { cls: "c2", img: "c2-hinge.webp", w: 1200, h: 1600, alt: "A 2E adjustable hinge on an oak door leaf", t: "2E hinge", s: "Adjustable after hanging, rated for heavy leaves." },
+  { cls: "c3", img: "hw-Striker-plate.jpg", w: 466, h: 800, alt: "Rounded steel striker plate in the frame", t: "Rounded striker", s: "1.5 mm stainless steel over 2 mm steel plate." },
+  { cls: "c4", img: "c4-architrave.webp", w: 1200, h: 1500, alt: "Corner of the wall-wrap architrave, mitred at 45 degrees", t: "Wall-wrap architrave", s: "Mitred at 45°, with no visible joint." },
 ];
 
 const COMPARE = [
@@ -78,9 +78,9 @@ export default function Entrance() {
           </div>
         </div>
         <figure className="shutter">
-          <Image src={`${IMG}/hero-oak.jpg`} width={1158} height={1340} preload sizes="(max-width: 760px) 100vw, 50vw"
-            alt="A Wesmarc door in Natural Oak, in a bright room with a garden window" />
-          <figcaption>Natural Oak, single leaf</figcaption>
+          <Image src={`${IMG}/hero.webp`} width={1400} height={1620} preload sizes="(max-width: 760px) 100vw, 50vw"
+            alt="A Wesmarc entrance door in Stained Walnut with a glazed side panel" />
+          <figcaption>Stained Walnut, with glazed side panel</figcaption>
         </figure>
       </header>
 
@@ -125,7 +125,7 @@ export default function Entrance() {
             <h2 id="close-h" className="rise">The parts you touch.</h2>
             {CLOSE_UPS.map((c) => (
               <figure key={c.cls} className={`${c.cls} rise`}>
-                <Image src={`${IMG}/${c.img}`} width={466} height={800} alt={c.alt} sizes="(max-width: 760px) 90vw, 40vw" />
+                <Image src={`${IMG}/${c.img}`} width={c.w} height={c.h} alt={c.alt} sizes="(max-width: 760px) 90vw, 40vw" />
                 <figcaption>{c.t}<span>{c.s}</span></figcaption>
               </figure>
             ))}
@@ -144,13 +144,13 @@ export default function Entrance() {
 
         <section className="dark" aria-labelledby="dark-h">
           <figure className="rise">
-            <Image src={`${IMG}/double-ash.jpg`} width={466} height={800} sizes="(max-width: 760px) 100vw, 50vw"
-              alt="An equal double entrance door in White Ash with a digital lock, at the Delight Studio" />
+            <Image src={`${IMG}/dark.webp`} width={1200} height={1500} sizes="(max-width: 760px) 100vw, 50vw"
+              alt="A resort entrance in Stained Walnut with a glazed side panel and wood-slat wall" />
           </figure>
           <div className="t">
             <h2 id="dark-h" className="rise">Fitted in an hour.</h2>
             <p className="rise" style={d(80)}>Door, frame and hardware leave our Bengaluru factory finished and fitted to each other. On site there is no sanding, no painting and no dust: the frame is set to your wall and the door is hung.</p>
-            <p>Shown: the equal double in White Ash, with a digital lock.</p>
+            <p>Shown: a resort entrance in Stained Walnut, with a glazed side panel.</p>
           </div>
         </section>
 

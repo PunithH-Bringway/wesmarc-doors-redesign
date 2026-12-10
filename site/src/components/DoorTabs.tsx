@@ -7,22 +7,22 @@ import { asset } from "@/lib/asset";
 
 const FAMILIES = [
   {
-    key: "entrance", tab: "Entrance", img: "/img/home/sq-entrance.jpg", w: 466, h: 466,
-    alt: "Wesmarc entrance door in light oak, opened",
+    key: "entrance", tab: "Entrance", img: "/img/home/sq-entrance.webp", w: 1200, h: 1200,
+    alt: "Wesmarc entrance door in Stained Walnut with a glazed side panel",
     title: "The entrance door.",
     desc: "A 45 mm rebated leaf, five locking points and an EN 12209 mortise lock, behind a veneer you choose from sixteen.",
     link: "See the entrance door", href: "/doors/entrance/",
   },
   {
-    key: "interior", tab: "Interior", img: "/img/home/sq-interior.jpg", w: 1158, h: 1158,
-    alt: "Light oak interior door beside a garden window",
+    key: "interior", tab: "Interior", img: "/img/home/sq-interior.webp", w: 1200, h: 1200,
+    alt: "Interior door in Natural Oak beside a living green wall",
     title: "The interior door.",
     desc: "A quiet door for every room, sealed all round, with a 180° swing and concealed adjustable hinges.",
     link: "See the interior door", href: "/doors/interior/",
   },
   {
-    key: "glass", tab: "Glass", img: "/img/home/sq-glass.jpg", w: 1158, h: 1158,
-    alt: "Walnut double doors with glass panels opening onto a living room",
+    key: "glass", tab: "Glass", img: "/img/home/sq-glass.webp", w: 1200, h: 1200,
+    alt: "Dark Oak door with a clear glass vision panel",
     title: "The glass door.",
     desc: "10 mm glass in a slim engineered frame, hung on 2D adjustable hinges.",
     link: "See the glass door", href: "/doors/glass/",

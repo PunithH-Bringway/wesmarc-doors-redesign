@@ -17,11 +17,11 @@ const STATS = [
   ["2,00,000", "Square feet of automated factory in Bommasandra, Bengaluru."],
 ];
 
-// Sample project stories until the client sends real projects (docs/copy-deck.md).
+// Wesmarc's own renders (Dec 2026). Settings, not named projects, until the client sends real ones.
 const PROJECTS = [
-  { cls: "p1", img: "w-Super-Tall-1.jpg", alt: "Super-tall walnut doors in a white double-height hall", t: "A residence in Bengaluru", s: "Super-tall doors in Stained Walnut, floor to ceiling through a double-height hall." },
-  { cls: "p2", img: "w-Variety-of-style.jpg", alt: "Walnut double doors with glass panels opening onto a living room", t: "A villa in Hyderabad", s: "Glazed double doors between the hall and the living room." },
-  { cls: "p3", img: "w-Water-Resistant.jpg", alt: "White door in a black marble bathroom", t: "An apartment in Chennai", s: "A white door in a marble bathroom, sealed against steam and splash." },
+  { cls: "p1", img: "proj-1.webp", w: 1200, h: 1500, alt: "A Universal door in Amber Lux Rosewood in a family living room", t: "Family living room", s: "A Universal door in Amber Lux Rosewood, the warmest of the new TDF decors." },
+  { cls: "p2", img: "proj-2.webp", w: 1600, h: 1200, alt: "Offset double doors along a hospital corridor", t: "Hospital corridor", s: "Offset double doors, wide enough for beds and trolleys, sealed for quiet wards." },
+  { cls: "p3", img: "proj-3.webp", w: 1600, h: 1200, alt: "A glazed door in White Ash in a home gym", t: "Home gym", s: "A glazed door in White Ash, between the gym and the garden." },
 ];
 
 export default function Home() {
@@ -42,7 +42,7 @@ export default function Home() {
         <h1 className="name" aria-label="Wesmarc Super Doors">
           <span aria-hidden="true">WES</span>
           <span className="doorway shutter" aria-hidden="true">
-            <Image src={`${IMG}/hero-door.jpg`} width={360} height={1000} alt="" preload sizes="(max-width: 760px) 34vw, 8vw" />
+            <Image src={`${IMG}/hero-door.webp`} width={480} height={1333} alt="" preload sizes="(max-width: 760px) 34vw, 8vw" />
           </span>
           <span aria-hidden="true">MARC</span>
         </h1>
@@ -61,8 +61,8 @@ export default function Home() {
               <p className="rise" style={d(160)}>A frame that wraps the full thickness of your wall.</p>
             </div>
           </div>
-          <Image className="pano" data-drift src={`${IMG}/pano-tall.jpg`} width={1158} height={560} sizes="100vw"
-            alt="Two super-tall walnut doors in their wall-wrap frames, set in a white hallway" />
+          <Image className="pano" data-drift src={`${IMG}/pano.webp`} width={2400} height={1200} sizes="100vw"
+            alt="A walnut entrance door opening onto a bright white hallway" />
         </section>
 
         <DoorTabs />
@@ -114,12 +114,12 @@ export default function Home() {
         </section>
 
         <section className="work" aria-labelledby="work-h">
-          <div className="top"><h2 id="work-h" className="rise">Installed</h2><a className="link" href="#">See all projects</a></div>
+          <div className="top"><h2 id="work-h" className="rise">In every room</h2><a className="link" href="#">See the gallery</a></div>
           <div className="projects">
             {PROJECTS.map((p, k) => (
               <figure key={p.cls} className={`${p.cls} rise`} style={d(k * 80)}>
                 <div className="ph">
-                  <Image src={`${IMG}/${p.img}`} width={900} height={1041} alt={p.alt}
+                  <Image src={`${IMG}/${p.img}`} width={p.w} height={p.h} alt={p.alt}
                     sizes={k === 0 ? "(max-width: 760px) 100vw, 58vw" : "(max-width: 760px) 100vw, 33vw"} />
                 </div>
                 <figcaption><b>{p.t}</b><span>{p.s}</span></figcaption>
