@@ -35,7 +35,7 @@ export default function Home() {
           <Logo />
           <ul>
             <li><Link href="/doors/">Doors</Link></li>
-            <li><a href="#engineering">Engineering</a></li>
+            <li><Link href="/technology/">Technology</Link></li>
             <li><Link href="/frames/">Frames</Link></li>
             <li><Link href="/studios/">Studios</Link></li>
             <li><a href="#studio">Enquire</a></li>

@@ -3,12 +3,11 @@ old_path,new_path,status,note
 /products/,/doors/,301,collection overview
 /collection/,/doors/,301,
 /products-demo/,/doors/,301,demo page; remove
-/rebated-doors/,/engineering/#rebated,301,
+/rebated-doors/,/doors/entrance/,301,
 /super-tall-doors/,/doors/super-tall/,301,
-/features/,/engineering/,301,merged
-/technology/,/engineering/,301,merged
-/hardware/,/engineering/#hardware,301,merged
-/wall-wrap/,/frame/,301,
+/features/,/technology/,301,merged
+/hardware/,/technology/#theft,301,merged
+/wall-wrap/,/frames/,301,
 /veneers/,/finishes/,301,
 /veneers,/finishes/,301,no-slash variant also live
 /installation/,/professionals/installation/,301,

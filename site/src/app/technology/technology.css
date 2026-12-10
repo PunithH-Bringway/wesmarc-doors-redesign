@@ -1,0 +1,32 @@
+/* /technology/ page. Nav, visit, footer from entrance.css. */
+.p-tech .t-hero { padding-top: clamp(110px, 12vw, 170px); padding-bottom: var(--gap); display: grid; grid-template-columns: 7fr 5fr; gap: clamp(24px, 5vw, 80px); align-items: end; }
+.p-tech .t-hero h1 { font-size: clamp(3rem, 0.6rem + 7vw, 8rem); letter-spacing: -0.045em; line-height: 0.9; max-width: 10ch; }
+.p-tech .t-hero p { margin-top: 28px; font-size: var(--step-lead); line-height: 1.4; max-width: 34ch; }
+.p-tech .t-hero .btn { margin-top: 32px; }
+.p-tech .t-hero img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+
+/* Sticky index on the left, the nine items scroll past on the right. */
+.p-tech .t-body { display: grid; grid-template-columns: 3fr 9fr; gap: clamp(24px, 5vw, 80px); padding-bottom: var(--gap); }
+.p-tech .t-index { position: sticky; top: 32px; align-self: start; }
+.p-tech .t-index ol { list-style: none; display: grid; gap: 4px; }
+.p-tech .t-index a { display: block; padding: 8px 0 8px 18px; text-decoration: none; color: var(--muted); position: relative; transition: color 0.3s; }
+.p-tech .t-index a::before { content: ""; position: absolute; left: 0; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: #d60928; transform: scale(0); transition: transform 0.3s var(--ease); }
+.p-tech .t-index a[aria-current], .p-tech .t-index a:hover { color: var(--ink); }
+.p-tech .t-index a[aria-current]::before { transform: scale(1); }
+
+.p-tech .t-item { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(24px, 4vw, 64px); align-items: center; padding-block: clamp(40px, 5vw, 72px); scroll-margin-top: 24px; }
+.p-tech .t-item img { width: 100%; height: auto; aspect-ratio: 466 / 800; max-height: 72svh; object-fit: cover; }
+.p-tech .t-item h2 { font-size: clamp(2.2rem, 1.2rem + 3vw, 4.2rem); letter-spacing: -0.03em; }
+.p-tech .t-name { margin-top: 14px; color: var(--muted); }
+.p-tech .t-item ul { margin-top: 28px; list-style: none; display: grid; gap: 14px; max-width: 42ch; }
+.p-tech .t-item li { padding-left: 22px; position: relative; }
+.p-tech .t-item li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 8px; height: 8px; border-radius: 50%; background: #d60928; }
+
+@media (max-width: 900px) {
+  .p-tech .t-body { grid-template-columns: 1fr; }
+  .p-tech .t-index { display: none; }
+}
+@media (max-width: 760px) {
+  .p-tech .t-hero, .p-tech .t-item { grid-template-columns: 1fr; }
+  .p-tech .t-item img { aspect-ratio: 4 / 5; }
+}

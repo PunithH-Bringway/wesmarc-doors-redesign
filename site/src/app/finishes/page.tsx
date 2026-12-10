@@ -24,6 +24,7 @@ export default function Finishes() {
           <li><Link href="/doors/">Doors</Link></li>
           <li><Link href="/finishes/" aria-current="page">Finishes</Link></li>
           <li><Link href="/frames/">Frames</Link></li>
+          <li><Link href="/technology/">Technology</Link></li>
           <li><Link href="/studios/">Studios</Link></li>
           <li><a href="#visit">Enquire</a></li>
         </ul>

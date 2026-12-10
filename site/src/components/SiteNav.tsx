@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Logo from "@/components/Logo";
 
-const LINKS = [["/doors/", "Doors"], ["/finishes/", "Finishes"], ["/frames/", "Frames"], ["/studios/", "Studios"]] as const;
+const LINKS = [["/doors/", "Doors"], ["/finishes/", "Finishes"], ["/frames/", "Frames"], ["/technology/", "Technology"], ["/studios/", "Studios"]] as const;
 
 /** Main navigation for the inner pages; styles come from entrance.css (.p-entrance .nav). */
 export default function SiteNav({ current }: { current?: string }) {

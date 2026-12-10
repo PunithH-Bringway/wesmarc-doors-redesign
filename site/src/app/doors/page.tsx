@@ -50,6 +50,7 @@ export default function Doors() {
           <li><Link href="/doors/" aria-current="page">Doors</Link></li>
           <li><Link href="/finishes/">Finishes</Link></li>
           <li><Link href="/frames/">Frames</Link></li>
+          <li><Link href="/technology/">Technology</Link></li>
           <li><Link href="/studios/">Studios</Link></li>
           <li><a href="#visit">Enquire</a></li>
         </ul>
