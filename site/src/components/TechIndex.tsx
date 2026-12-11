@@ -12,6 +12,9 @@ export default function TechIndex({ items }: { items: { id: string; name: string
     items.forEach(({ id }) => { const el = document.getElementById(id); if (el) io.observe(el); });
     return () => io.disconnect();
   }, [items]);
+  useEffect(() => {
+    document.querySelectorAll<HTMLElement>(".t-stage [data-id]").forEach((el) => el.classList.toggle("on", el.dataset.id === active));
+  }, [active]);
   return (
     <nav className="t-index" aria-label="Technologies">
       <ol>

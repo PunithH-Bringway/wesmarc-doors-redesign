@@ -76,7 +76,7 @@ export default function Frames() {
         <section className="wall" id="wall" aria-labelledby="wall-h">
           <div className="grid">
             <h2 id="wall-h" className="rise">How thick is your wall?</h2>
-            <WallSlider />
+            <WallSlider pinned />
           </div>
         </section>
 

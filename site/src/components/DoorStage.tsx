@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { asset } from "@/lib/asset";
+import { PIN_MEDIA, onPinProgress } from "@/lib/pin";
 
 export type Stage = { id: string; name: string; w: number; h: number; finishes: string[] };
 
@@ -19,14 +20,24 @@ export default function DoorStage({ stage }: { stage: Stage }) {
   const root = useRef<HTMLDivElement>(null);
   const hover = useRef(false);
 
-  // Run only while visible, not hovered, and when the visitor has not asked for reduced motion.
+  // Wide screens: the row pins and scrolling walks through the finishes (doors.css), until the visitor picks one.
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const row = root.current?.closest<HTMLElement>(".d-row");
+    if (!row || !auto || !matchMedia(PIN_MEDIA).matches) return;
+    setScrolled(true);
+    const n = stage.finishes.length;
+    return onPinProgress(row, (p) => setI(Math.min(n - 1, Math.floor(p * n))));
+  }, [auto, stage.finishes.length]);
+
+  // Otherwise run on a timer, only while visible, not hovered, and when the visitor has not asked for reduced motion.
   useEffect(() => {
     const el = root.current;
-    if (!el || !auto || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el || !auto || scrolled || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const io = new IntersectionObserver(([e]) => setRunning(e.isIntersecting && !hover.current), { threshold: 0.35 });
     io.observe(el);
     return () => io.disconnect();
-  }, [auto]);
+  }, [auto, scrolled]);
 
   useEffect(() => {
     if (!auto || !running) return;
@@ -50,7 +61,7 @@ export default function DoorStage({ stage }: { stage: Stage }) {
         <ul aria-label={`Finishes for the ${stage.name}`}>
           {stage.finishes.map((f, n) => (
             <li key={f}>
-              <button aria-pressed={n === i} aria-label={f} onClick={() => { setAuto(false); setRunning(false); setI(n); }}>
+              <button aria-pressed={n === i} aria-label={f} onClick={() => { setAuto(false); setScrolled(false); setRunning(false); setI(n); }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={asset(`/img/finishes/cpl-${slug(f)}.webp`)} width={500} height={600} alt="" loading="lazy" />
               </button>

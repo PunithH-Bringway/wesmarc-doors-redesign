@@ -63,6 +63,12 @@ export default function Technology() {
 
         <div className="t-body wrap">
           <TechIndex items={TECH.map(({ id, name }) => ({ id, name }))} />
+          {/* Wide screens: one sticky picture that wipes to each technology as it is read (TechIndex marks .on). The list's own pictures show elsewhere. */}
+          <div className="t-stage" aria-hidden="true">
+            {TECH.map((t, n) => (
+              <Image key={t.id} data-id={t.id} className={n === 0 ? "on" : undefined} src={asset(t.img)} width={t.w} height={t.h} sizes="34vw" alt="" />
+            ))}
+          </div>
           <div className="t-list">
             {TECH.map((t) => (
               <article key={t.id} id={t.id} className="t-item" aria-labelledby={`${t.id}-h`}>

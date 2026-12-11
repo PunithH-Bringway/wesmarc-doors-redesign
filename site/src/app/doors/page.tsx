@@ -62,6 +62,7 @@ export default function Doors() {
 
         {DOORS.map((d) => (
           <section key={d.id} id={d.id} className="d-row" aria-labelledby={`${d.id}-h`}>
+            <div className="d-pin">
             <DoorStage stage={d} />
             <div className="d-copy">
               <h2 id={`${d.id}-h`} className="rise">{d.name}</h2>
@@ -76,6 +77,7 @@ export default function Doors() {
                 </dl>
               )}
               {d.more && <Link className="btn rise" href={d.more}>The entrance door, in detail</Link>}
+            </div>
             </div>
           </section>
         ))}

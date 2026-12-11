@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { PIN_MEDIA, onPinProgress } from "@/lib/pin";
 
 const FINISHES = [
   { name: "Natural Oak", c: "#b48a5a" },
@@ -19,9 +20,22 @@ export function verdict(t: number) {
 }
 
 /** "How thick is your wall?": a plan section of the wall-wrap frame redrawn for the chosen wall and finish. */
-export default function WallSlider() {
+export default function WallSlider({ pinned = false }: { pinned?: boolean }) {
   const [t, setT] = useState(150);
   const [fin, setFin] = useState(FINISHES[0]);
+  const [touched, setTouched] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+
+  // pinned: on wide screens the section pins (frames.css) and scrolling sweeps the wall from 80 to 320 mm
+  // through the finishes, until the visitor takes the slider or a swatch.
+  useEffect(() => {
+    const sec = root.current?.closest<HTMLElement>(".wall");
+    if (!pinned || touched || !sec || !matchMedia(PIN_MEDIA).matches) return;
+    return onPinProgress(sec, (p) => {
+      setT(80 + Math.round((p * 240) / 5) * 5);
+      setFin(FINISHES[Math.min(FINISHES.length - 1, Math.floor(p * FINISHES.length))]);
+    });
+  }, [pinned, touched]);
   const s = 0.9;                                   // px per mm
   const wallH = t * s, top = 210 - wallH / 2;
   const arch = 60 * s, archT = 14, jambW = 34, x = 210 - jambW;
@@ -30,15 +44,15 @@ export default function WallSlider() {
 
   return (
     <>
-      <div className="ctl">
+      <div className="ctl" ref={root}>
         <label htmlFor="wt" className="sr">Wall thickness, in millimetres</label>
         <output htmlFor="wt">{t} mm</output>
         <p className="verdict">{verdict(t)}</p>
-        <input id="wt" type="range" min={80} max={320} step={5} value={t} onChange={(e) => setT(+e.target.value)} />
+        <input id="wt" type="range" min={80} max={320} step={5} value={t} onChange={(e) => { setTouched(true); setT(+e.target.value); }} />
         <ul className="sw" aria-label="Frame finish">
           {FINISHES.map((f) => (
             <li key={f.name}>
-              <button aria-pressed={f === fin} aria-label={f.name} style={{ background: f.c }} onClick={() => setFin(f)} />
+              <button aria-pressed={f === fin} aria-label={f.name} style={{ background: f.c }} onClick={() => { setTouched(true); setFin(f); }} />
             </li>
           ))}
         </ul>

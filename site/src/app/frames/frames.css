@@ -52,3 +52,9 @@
 .p-frames .fr-range li:hover img { transform: translateY(-6px); }
 .p-frames .fr-range span { display: block; margin-top: 14px; font-size: var(--step-small); }
 @media (max-width: 760px) { .p-frames .fr-range ul { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 32px; } }
+
+/* Wide screens: the wall section pins while scrolling sweeps the wall thickness and finish (WallSlider pinned). Match PIN_MEDIA in lib/pin.ts. */
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  .p-frames .wall { height: 220svh; padding: 0 var(--m); }
+  .p-frames .wall .grid { position: sticky; top: 0; height: 100svh; align-content: center; }
+}

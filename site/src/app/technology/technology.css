@@ -42,3 +42,15 @@
   }
 }
 @keyframes t-fill { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+/* Wide screens: index | sticky picture | text. Each new picture wipes up over the last. Match PIN_MEDIA in lib/pin.ts. */
+.p-tech .t-stage { display: none; }
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  .p-tech .t-body { grid-template-columns: 2.4fr 4fr 4.6fr; }
+  .p-tech .t-stage { display: block; position: sticky; top: 96px; align-self: start; height: calc(100svh - 136px); overflow: hidden; background: var(--surface); }
+  .p-tech .t-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;
+    clip-path: inset(100% 0 0 0); scale: 1.08; transition: clip-path 0.9s var(--ease) 0.9s, scale 1.4s var(--ease) 0.9s; }
+  .p-tech .t-stage img.on { z-index: 2; clip-path: inset(0); scale: 1; transition-delay: 0s; }
+  .p-tech .t-item { grid-template-columns: 1fr; min-height: 78svh; align-content: center; }
+  .p-tech .t-item > img { display: none; }
+}

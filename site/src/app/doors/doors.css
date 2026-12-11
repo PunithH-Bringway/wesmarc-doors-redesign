@@ -9,7 +9,8 @@
 .p-doors .d-lineup a:hover img, .p-doors .d-lineup a:focus-visible img { transform: translateY(-8px); }
 .p-doors .d-lineup span { display: block; margin-top: 18px; font-size: var(--step-small); }
 
-.p-doors .d-row { display: grid; grid-template-columns: 6fr 5fr; gap: clamp(32px, 6vw, 112px); align-items: center; padding: clamp(72px, 9vw, 150px) var(--m); }
+.p-doors .d-row { padding: clamp(72px, 9vw, 150px) var(--m); }
+.p-doors .d-pin { display: grid; grid-template-columns: 6fr 5fr; gap: clamp(32px, 6vw, 112px); align-items: center; }
 .p-doors .d-row:nth-of-type(even) { background: var(--surface); }
 .p-doors .d-row:nth-of-type(even) .d-stage { order: 2; }
 
@@ -42,7 +43,7 @@
 .p-doors .d-copy .btn { margin-top: 36px; }
 
 @media (max-width: 900px) {
-  .p-doors .d-hero, .p-doors .d-row { grid-template-columns: 1fr; }
+  .p-doors .d-hero, .p-doors .d-pin { grid-template-columns: 1fr; }
   .p-doors .d-row:nth-of-type(even) .d-stage { order: 0; }
   .p-doors .d-door { height: min(58svh, 520px); }
 }
@@ -58,4 +59,11 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .p-doors .d-door img, .p-doors .d-lineup img { transition: none; }
+}
+
+/* Wide screens: each door pins while scrolling walks it through its six finishes (DoorStage). Match PIN_MEDIA in lib/pin.ts. */
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  .p-doors .d-row { height: 220svh; padding: 0 var(--m); scroll-margin-top: 0; }
+  .p-doors .d-pin { position: sticky; top: 0; height: 100svh; padding-top: 72px; }
+  .p-doors .d-door { height: min(66svh, 640px); }
 }
