@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 /**
@@ -28,6 +28,11 @@ export function oldSiteRedirects(csv: string) {
 // shortcut: the preview has no redirects and no image resizing; the real launch runs `next build` on a Node host.
 const pagesBase = process.env.PAGES_BASE_PATH;
 
+// Pages serves HTML with a 10-minute browser cache we cannot change, so each build gets an ID and
+// public/version.json (fetched uncached by FreshCheck) tells open pages when a newer build is live.
+const build = process.env.GITHUB_SHA?.slice(0, 12) ?? String(Date.now());
+if (pagesBase) writeFileSync(path.join(process.cwd(), "public", "version.json"), JSON.stringify({ build }));
+
 const nextConfig: NextConfig = {
   trailingSlash: true,   // match the old site, so all 231 /blogs/<slug>/ URLs stay byte-identical
   ...(pagesBase
@@ -35,7 +40,7 @@ const nextConfig: NextConfig = {
         output: "export",
         basePath: pagesBase,
         images: { unoptimized: true },
-        env: { NEXT_PUBLIC_BASE_PATH: pagesBase },
+        env: { NEXT_PUBLIC_BASE_PATH: pagesBase, NEXT_PUBLIC_BUILD: build },
       }
     : {
         cacheComponents: true,

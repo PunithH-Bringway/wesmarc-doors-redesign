@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import "./quiet-door.css";
 
 // Shown levels: a busy Indian street, and the same street behind a door whose seals take up to 45 dB off (Wesmarc's acoustic rating).
 const STREET_DB = 72, ROOM_DB = 27;
@@ -139,6 +140,7 @@ export default function QuietDoor() {
 
   return (
     <div className={`qd${closed ? " shut" : ""}`} ref={root}>
+      <div className="qd-in">
       <div className="qd-door" aria-hidden="true"><span className="qd-leaf" /><span className="qd-seal" /></div>
       <div className="qd-read">
         <output aria-live="off"><b ref={dbEl}>{STREET_DB}</b> dB</output>
@@ -152,6 +154,7 @@ export default function QuietDoor() {
       <p className="qd-note" role="status">
         {playing ? (closed ? "The seals take up to 45 dB off. Listen to what is left." : "Now close the door.") : "Sound plays only when you press Play."}
       </p>
+      </div>
     </div>
   );
 }

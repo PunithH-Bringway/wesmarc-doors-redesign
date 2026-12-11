@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import Motion from "@/components/Motion";
 import SiteFooter from "@/components/SiteFooter";
+import LockDemo from "@/components/LockDemo";
+import QuietDoor from "@/components/QuietDoor";
 import TechIndex from "@/components/TechIndex";
 import { asset } from "@/lib/asset";
 import "../entrance.css";
@@ -79,6 +81,9 @@ export default function Technology() {
                   <ul>
                     {t.points.map((p, n) => <li key={p} className="rise" style={{ ["--d" as string]: `${n * 70}ms` }}>{p}</li>)}
                   </ul>
+                  {/* Try it: hear the seals, turn the lock. */}
+                  {t.id === "quiet" && <QuietDoor />}
+                  {t.id === "theft" && <LockDemo />}
                 </div>
               </article>
             ))}

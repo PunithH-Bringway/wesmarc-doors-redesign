@@ -196,29 +196,10 @@
 .p-home .quiet-t{display:grid;grid-template-columns:7fr 5fr;column-gap:clamp(24px,5vw,80px);align-items:end}
 .p-home .quiet-t h2{font-size:clamp(2.6rem,1.2rem + 4.6vw,6rem);letter-spacing:-.04em}
 .p-home .quiet-t p{color:var(--walnut-muted);max-width:36ch}
-.p-home .qd{position:relative;margin-top:clamp(48px,6vw,96px);display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto;column-gap:clamp(32px,6vw,96px);row-gap:24px;padding:0 var(--m);align-items:center}
-.p-home .qd-door{grid-row:1/4;position:relative;width:clamp(120px,14vw,200px);aspect-ratio:1/2.2;border:clamp(8px,1vw,14px) solid #3a2a1f;border-bottom:0;perspective:900px;background:#e9e2d6}
-.p-home .qd-leaf{position:absolute;inset:0;background:#5a3b28;transform-origin:left center;transform:rotateY(-72deg);transition:transform 1.1s var(--ease);box-shadow:inset -6px 0 0 #2a1e16}
-.p-home .qd-leaf::after{content:"";position:absolute;right:12%;top:52%;width:5px;height:22px;background:#c9c2b8;border-radius:2px}
-.p-home .qd-seal{position:absolute;inset:-3px;border:2px solid var(--accent);border-bottom:0;opacity:0;transition:opacity .5s .7s}
-.p-home .qd.shut .qd-leaf{transform:none}
-.p-home .qd.shut .qd-seal{opacity:1}
-.p-home .qd-read output{display:block;font:500 clamp(5rem,2rem + 12vw,14rem)/.85 var(--display);letter-spacing:-.05em}
-.p-home .qd-read output b{font-weight:inherit;font-variant-numeric:tabular-nums}
-.p-home .qd-read p{margin-top:12px;color:var(--walnut-muted)}
-.p-home .qd-wave{width:100%;height:clamp(70px,9vw,120px);display:block}
-.p-home .qd-ctl{display:flex;gap:12px;flex-wrap:wrap}
-.p-home .qd .btn.ghost{background:transparent;color:var(--walnut-ink);box-shadow:inset 0 0 0 1px rgb(240 239 236 / .5)}
-.p-home .qd .btn.ghost:hover{background:rgb(240 239 236 / .1)}
-.p-home .qd-note{grid-column:2;color:var(--walnut-muted);font-size:var(--step-small)}
 .p-home .quiet-src{margin-top:clamp(40px,5vw,72px);font-size:var(--step-small);color:#8f8378}
 @media (max-width:760px){
   .p-home .quiet-t{grid-template-columns:1fr;row-gap:20px}
-  .p-home .qd{grid-template-columns:1fr;justify-items:start}
-  .p-home .qd-door{grid-row:auto}
-  .p-home .qd-note{grid-column:1}
 }
-@media (prefers-reduced-motion:reduce){.p-home .qd-leaf,.p-home .qd-seal{transition:none}}
 
 /* ---------- The name in the footer rises as the page ends ---------- */
 @supports (animation-timeline:view()){

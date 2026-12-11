@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Bodoni_Moda, Jost } from "next/font/google";
 import { ViewTransition } from "react";
 import { ReactLenis } from "lenis/react";
+import FreshCheck from "@/components/FreshCheck";
 import SiteNav from "@/components/SiteNav";
 import "lenis/dist/lenis.css";
 import "./globals.css";
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         {/* Smooth wheel scrolling; Lenis turns itself off for prefers-reduced-motion. anchors: in-page links glide too. */}
         <ReactLenis root options={{ autoRaf: true, lerp: 0.09, anchors: { offset: -80 }, stopInertiaOnNavigate: true }} />
+        <FreshCheck />
         <SiteNav />
         <div className="site-progress" aria-hidden="true" />
         {/* Page changes cross-fade with a short rise (globals.css: ::view-transition-*). The nav sits outside, so it never moves. */}
