@@ -3,6 +3,8 @@ import Link from "next/link";
 import LoopVideo from "@/components/LoopVideo";
 import type { CSSProperties } from "react";
 import DoorTabs from "@/components/DoorTabs";
+import HeroRoom from "@/components/HeroRoom";
+import QuietDoor from "@/components/QuietDoor";
 import Motion from "@/components/Motion";
 import WallSlider from "@/components/WallSlider";
 import { asset } from "@/lib/asset";
@@ -29,6 +31,8 @@ export default function Home() {
   return (
     <div className="p-home">
       <Motion />
+      {/* The hero pins while scrolling opens the doorway into a room (HeroRoom, home.css). */}
+      <div className="hero-pin">
       <header className="hero">
         <h1 className="name" aria-label="Wesmarc Super Doors">
           <span aria-hidden="true">WES</span>
@@ -41,7 +45,9 @@ export default function Home() {
           <p className="rise hero-in" style={d(500)}>German-engineered doors and frames, built as one system in Bengaluru.</p>
           <a className="btn rise hero-in" style={d(650)} href="#doors">Explore the doors</a>
         </div>
+        <HeroRoom />
       </header>
+      </div>
 
       <main>
         <section className="intro wrap" aria-labelledby="intro-h">
@@ -52,8 +58,6 @@ export default function Home() {
               <p className="rise" style={d(160)}>A frame that wraps the full thickness of your wall.</p>
             </div>
           </div>
-          <Image className="pano" data-drift src={`${IMG}/pano.webp`} width={2400} height={1200} sizes="100vw"
-            alt="A walnut entrance door opening onto a bright white hallway" />
         </section>
 
         <DoorTabs />
@@ -77,10 +81,19 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="quiet" id="quiet" aria-labelledby="quiet-h">
+          <div className="quiet-t wrap">
+            <h2 id="quiet-h" className="rise">Close the door on the city.</h2>
+            <p className="rise" style={d(80)}>Press play for a Bengaluru street, then shut the door. Seals on all sides and the rebated leaf take up to 45&nbsp;dB off what reaches the room.</p>
+          </div>
+          <QuietDoor />
+          <p className="quiet-src wrap">A simulation: the street is made by your browser and filtered the way the seals cut it. Hear the real door in a studio.</p>
+        </section>
+
         <section className="wall" id="wall" aria-labelledby="wall-h">
           <div className="grid">
             <h2 id="wall-h" className="rise">How thick is your wall?</h2>
-            <WallSlider />
+            <WallSlider pinned />
           </div>
         </section>
 
