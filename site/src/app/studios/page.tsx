@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Motion from "@/components/Motion";
+import OpenNow from "@/components/OpenNow";
 import SiteFooter from "@/components/SiteFooter";
 import { asset } from "@/lib/asset";
 import "../entrance.css";
@@ -44,6 +45,7 @@ export default function Studios() {
               <li key={s.addr} className="rise">
                 <h3>{s.city}</h3>
                 <p className="st-kind">{s.name}</p>
+                {s.name === "Delight Studio" ? <OpenNow /> : <p className="open-now">Visits by appointment</p>}
                 <p>{s.addr}</p>
                 <a className="link" href={maps(s.addr)} target="_blank" rel="noopener">Open in Maps</a>
               </li>

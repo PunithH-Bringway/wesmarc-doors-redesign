@@ -30,3 +30,11 @@
   .p-studios .st-list ol, .p-studios .st-pics { grid-template-columns: 1fr; }
   .p-studios .st-pics figure img { aspect-ratio: 4 / 3; }
 }
+
+/* Live open/closed line (OpenNow), in India time. */
+.p-studios .open-now { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: var(--step-small); color: var(--muted); }
+.p-studios .open-now span { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.p-studios .open-now.is-open { color: var(--ink); }
+.p-studios .open-now.is-open span { background: #2f8a4c; box-shadow: 0 0 0 0 rgb(47 138 76 / 0.5); animation: on-pulse 2s infinite; }
+@keyframes on-pulse { 70% { box-shadow: 0 0 0 8px rgb(47 138 76 / 0); } 100% { box-shadow: 0 0 0 0 rgb(47 138 76 / 0); } }
+@media (prefers-reduced-motion: reduce) { .p-studios .open-now.is-open span { animation: none; } }

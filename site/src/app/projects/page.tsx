@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import DoorCounter from "@/components/DoorCounter";
 import Motion from "@/components/Motion";
 import SiteFooter from "@/components/SiteFooter";
 import { asset } from "@/lib/asset";
@@ -83,6 +84,12 @@ export default function Projects() {
             <h2 id="theatre-h" className="rise">Theatres and schools</h2>
             <p className="rise">Acoustic doors that take 45–50 dB off the noise, for classrooms, libraries, studios and screens. <Link className="link" href="/technology/#quiet">How the quiet works</Link></p>
           </div>
+        </section>
+
+        <section className="pr-count wrap" id="count" aria-labelledby="count-h">
+          <h2 id="count-h" className="rise">How many doors does your home need?</h2>
+          <p className="rise">Count the rooms. We will bring the right door for each to the studio.</p>
+          <DoorCounter />
         </section>
 
         <section className="visit" id="visit" aria-labelledby="visit-h">

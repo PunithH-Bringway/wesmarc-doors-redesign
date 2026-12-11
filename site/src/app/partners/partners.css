@@ -43,3 +43,6 @@
 .p-partners .pa-range a:hover img { transform: translateY(-6px); }
 .p-partners .pa-range span { display: block; margin-top: 16px; text-align: center; }
 @media (max-width: 760px) { .p-partners .pa-range ul { grid-template-columns: 1fr 1fr; row-gap: 32px; } .p-partners .pa-range img { height: 34svh; } }
+.p-partners .pf-chips .pf-near { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.p-partners .pf-chips .pf-near:hover { background: #8f0e15; }
+.p-partners .pf-loc { min-height: 1.5em; margin-top: 4px; font-size: var(--step-small); color: var(--muted); }
