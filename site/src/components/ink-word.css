@@ -1,0 +1,11 @@
+/* InkWord: WESMARC in ink on paper. The canvas paints ink, photos and the white lifted copy above the word. */
+.ink { position: relative; isolation: isolate; overflow: hidden; background: var(--bg); color: var(--ink);
+  padding: clamp(96px, 10vw, 140px) var(--m) clamp(20px, 3vw, 40px); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+/* 16vw is the no-script size; the component then fits the word to the width exactly. */
+.ink-word { display: block; width: max-content; margin: clamp(14px, 2.4vw, 36px) auto; white-space: nowrap;
+  font: 500 var(--ink-fs, 16vw) / 0.8 var(--display); letter-spacing: 0; }
+.ink-word i { display: inline-block; width: 0; height: 0; vertical-align: baseline; }
+.ink canvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
+.ink-row { position: relative; z-index: 2; display: flex; justify-content: space-between; gap: 16px;
+  font: 400 var(--step-small) / 1.3 var(--text); white-space: nowrap; color: var(--ink); }
+.ink-clock { font-variant-numeric: tabular-nums; }

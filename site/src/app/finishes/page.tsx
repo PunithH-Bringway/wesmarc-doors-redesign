@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import FinishesExplorer from "@/components/FinishesExplorer";
+import ZeroGravity from "@/components/ZeroGravity";
 import Motion from "@/components/Motion";
 import { asset } from "@/lib/asset";
 import "../entrance.css";
@@ -19,13 +20,14 @@ export default function Finishes() {
 
       <main>
         <header className="f-hero wrap">
-          <h1 className="rise in">Sixteen finishes</h1>
+          {/* The h1 lives inside the stage: its two words float with the other pieces. */}
+          <ZeroGravity exploreHref="#explorer" />
           <div className="f-hero-side rise hero-in" style={{ ["--d" as string]: "250ms" }}>
             <p>Pick one to see it on a door. Every finish is factory-applied, edge to edge, and matched on the frame.</p>
           </div>
         </header>
 
-        <div className="wrap"><FinishesExplorer /></div>
+        <div className="wrap f-anchor" id="explorer"><FinishesExplorer /></div>
 
         <section className="f-room" aria-labelledby="room-h">
           <Image src={asset("/img/finishes/room-amber-lux-rose-wood-1.webp")} width={1600} height={900} sizes="100vw"

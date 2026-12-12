@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import DoorCounter from "@/components/DoorCounter";
+import DoorTunnel from "@/components/DoorTunnel";
 import Motion from "@/components/Motion";
 import SiteFooter from "@/components/SiteFooter";
 import { asset } from "@/lib/asset";
@@ -35,6 +36,16 @@ const SECTORS = [
   { id: "offices", h: "Offices", t: "Designed in Germany, built in India to the same specification, for offices that look and sound right.", img: p("office", 1600, 1120, "A natural oak door between a black wall and a living green wall", "Natural Oak, office lobby") },
 ];
 
+const ENTRANCE = p("entrance", 1600, 1600, "A contemporary entrance door in a combination finish, beside a window", "Entrance, combination finish");
+const THEATRE = p("theatre", 2000, 625, "A theatre with rows of blue seats and an acoustic Wesmarc door in slatted wood panelling", "Acoustic door, theatre");
+
+// The walk-through (DoorTunnel): the same 15 renders, in the same chapters as the sections below.
+const WALK = [
+  { id: "homes", h: "Homes", pics: [ENTRANCE, ...HOMES, p("dark-oak-glass", 1600, 900, "A dark oak door with a narrow glass lite in a white room", "Dark Oak, glass")] },
+  ...SECTORS.map((s) => ({ id: s.id, h: s.h, pics: [s.img] })),
+  { id: "theatres", h: "Theatres and schools", pics: [THEATRE] },
+];
+
 export default function Projects() {
   return (
     <div className="p-entrance p-projects">
@@ -46,8 +57,10 @@ export default function Projects() {
           <p className="rise hero-in" style={{ ["--d" as string]: "250ms" }}>Homes, hospitals, hotels, offices and theatres. Here is how Wesmarc doors look in each, in the finishes you can order today.</p>
           <a className="btn rise hero-in" style={{ ["--d" as string]: "350ms" }} href="#homes">Start with homes</a>
           <Image className="pr-hero-img rise hero-in" src={asset("/img/projects/entrance.webp")} width={1600} height={1600} priority sizes="(max-width: 760px) 100vw, 42vw"
-            alt="A contemporary entrance door in a combination finish, beside a window" />
+            alt={ENTRANCE.alt} />
         </header>
+
+        <DoorTunnel chapters={WALK} />
 
         <section className="pr-homes" id="homes" aria-labelledby="homes-h">
           <div className="wrap pr-head">
@@ -79,7 +92,7 @@ export default function Projects() {
 
         <section className="pr-theatre" id="theatres" aria-labelledby="theatre-h">
           <Image src={asset("/img/projects/theatre.webp")} width={2000} height={625} sizes="100vw"
-            alt="A theatre with rows of blue seats and an acoustic Wesmarc door in slatted wood panelling" />
+            alt={THEATRE.alt} />
           <div className="wrap">
             <h2 id="theatre-h" className="rise">Theatres and schools</h2>
             <p className="rise">Acoustic doors that take 45–50 dB off the noise, for classrooms, libraries, studios and screens. <Link className="link" href="/technology/#quiet">How the quiet works</Link></p>

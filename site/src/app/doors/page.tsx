@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import DoorStage, { type Stage } from "@/components/DoorStage";
+import DoorWord from "@/components/DoorWord";
 import Motion from "@/components/Motion";
 import { asset } from "@/lib/asset";
 import "../entrance.css";
@@ -45,9 +46,9 @@ export default function Doors() {
       <Motion />
 
       <main>
-        <header className="d-hero wrap">
-          <h1 className="rise in">Four doors.<br />One system.</h1>
-          <ol className="d-lineup rise hero-in" style={{ ["--d" as string]: "200ms" }} aria-label="The four doors">
+        <header className="d-hero">
+          <DoorWord><h1 className="rise in">Four doors.<br />One system.</h1></DoorWord>
+          <ol className="d-lineup wrap rise hero-in" style={{ ["--d" as string]: "200ms" }} aria-label="The four doors">
             {DOORS.map((d) => (
               <li key={d.id}>
                 <a href={`#${d.id}`}>

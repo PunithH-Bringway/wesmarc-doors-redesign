@@ -3,6 +3,7 @@ import Image from "next/image";
 import Motion from "@/components/Motion";
 import OpenNow from "@/components/OpenNow";
 import SiteFooter from "@/components/SiteFooter";
+import StudioRoom from "@/components/StudioRoom";
 import { asset } from "@/lib/asset";
 import "../entrance.css";
 import "./studios.css";
@@ -51,6 +52,12 @@ export default function Studios() {
               </li>
             ))}
           </ol>
+        </section>
+
+        <section className="st-room wrap" aria-labelledby="room-h">
+          <h2 id="room-h" className="rise">Walk round the room.</h2>
+          <p className="st-room-lead rise">Every Delight Studio has all four doors hung in real frames, in every finish. Here is one wall for each.</p>
+          <StudioRoom />
         </section>
 
         <section className="st-pics" aria-label="Inside the Bengaluru studio and the MegaFactory">

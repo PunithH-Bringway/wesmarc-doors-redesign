@@ -1,7 +1,9 @@
 /* /finishes/ page. Nav, visit and footer come from entrance.css via .p-entrance. */
-.p-finishes .f-hero { padding-top: clamp(120px, 14vw, 200px); padding-bottom: clamp(48px, 6vw, 80px); display: grid; grid-template-columns: 7fr 5fr; gap: 24px; align-items: end; }
-.p-finishes .f-hero h1 { font-size: var(--step-mega); letter-spacing: -0.045em; line-height: 0.85; max-width: 9ch; }
+/* Hero: the zero-gravity stage (components/zero-gravity.css) holds the h1. */
+.p-finishes .f-hero { padding-top: clamp(88px, 8vw, 120px); padding-bottom: clamp(48px, 6vw, 80px); }
+.p-finishes .f-hero-side { display: flex; justify-content: flex-end; margin-top: clamp(24px, 3vw, 40px); }
 .p-finishes .f-hero p { font-size: var(--step-lead); line-height: 1.35; max-width: 34ch; }
+.p-finishes .f-anchor { scroll-margin-top: 96px; }
 
 /* The door preview stays in view on desktop while the swatches scroll past. */
 .p-finishes .f-explorer { display: grid; grid-template-columns: 4fr 8fr; gap: clamp(24px, 5vw, 80px); align-items: start; padding-bottom: var(--gap); }
@@ -44,8 +46,7 @@
 .p-finishes .f-room-t p { grid-column: 8 / 13; max-width: 34ch; }
 
 @media (max-width: 760px) {
-  .p-finishes .f-hero { grid-template-columns: 1fr; }
-  .p-finishes .f-hero h1 { font-size: 17vw; }
+  .p-finishes .f-hero-side { justify-content: flex-start; }
   .p-finishes .f-explorer { grid-template-columns: 1fr; }
   .p-finishes .f-door { position: static; padding: 12px 0; display: grid; grid-template-columns: 72px 1fr; gap: 16px; align-items: center; }
   .p-finishes .f-leaf { max-height: none; }

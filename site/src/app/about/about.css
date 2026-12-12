@@ -1,6 +1,7 @@
 /* /about/ page. Nav, visit, footer from entrance.css; LoopVideo sizing below. */
-.p-about .a-hero .wrap { padding-top: clamp(110px, 12vw, 170px); padding-bottom: clamp(40px, 5vw, 72px); display: grid; grid-template-columns: 7fr 5fr; column-gap: clamp(24px, 5vw, 80px); align-items: end; }
-.p-about .a-hero h1 { grid-column: 1 / -1; margin-bottom: 28px; font-size: clamp(2.6rem, 0.6rem + 6vw, 7rem); letter-spacing: -0.045em; line-height: 0.92; }
+/* The InkWord above carries the nav clearance and the big word, so the h1 steps down a size. */
+.p-about .a-hero .wrap { padding-top: clamp(28px, 4vw, 64px); padding-bottom: clamp(40px, 5vw, 72px); display: grid; grid-template-columns: 7fr 5fr; column-gap: clamp(24px, 5vw, 80px); align-items: end; }
+.p-about .a-hero h1 { grid-column: 1 / -1; margin-bottom: 28px; font-size: clamp(2.2rem, 0.9rem + 4vw, 4.75rem); letter-spacing: -0.035em; line-height: 0.95; }
 .p-about .a-hero .btn { grid-column: 1; margin-top: 28px; justify-self: start; }
 
 .p-about .a-hero p { font-size: var(--step-lead); line-height: 1.4; max-width: 34ch; }

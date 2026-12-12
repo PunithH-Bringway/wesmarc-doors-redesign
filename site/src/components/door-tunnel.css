@@ -1,0 +1,69 @@
+/* "Walk through the rooms" (DoorTunnel): a pinned corridor that page scroll walks.
+   Wide screens with motion allowed only. Elsewhere it is not shown: the sections below carry every photo. */
+.dt { display: none; }
+
+/* The card a photo flies out as. Centred by the browser (modal dialog), so the flight starts from the photo's offset. */
+.dt-card { width: min(92vw, 880px); max-width: none; max-height: 92svh; margin: auto; padding: 0; border: 0; background: var(--bg); color: var(--ink); overflow: auto; overscroll-behavior: contain; }
+.dt-card::backdrop { background: color-mix(in srgb, var(--walnut) 60%, transparent); }
+.dt-card-in { position: relative; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; }
+.dt-card-in > img { width: 100%; height: auto; max-height: 92svh; object-fit: contain; background: var(--surface); }
+.dt-card-in > div { padding: clamp(20px, 3vw, 36px); }
+.dt-card-ch { font-size: var(--step-small); color: var(--muted); }
+.dt-card h3 { margin-top: 8px; font-size: var(--step-lead); line-height: 1.05; }
+.dt-card h3 + p { margin-top: 12px; color: var(--muted); }
+.dt-card .btn { margin-top: 24px; }
+.dt-card-x { position: absolute; top: 0; right: 0; z-index: 1; min-height: 44px; padding: 0 16px; border: 0; background: var(--bg); color: inherit; font: inherit; font-size: var(--step-small); cursor: pointer; }
+@keyframes dt-roll { from { transform: translateY(70%); opacity: 0; } }
+@keyframes dt-fly { from { transform: translate(var(--fx, 0), var(--fy, 0)) scale(var(--fs, 0.6)); opacity: 0.3; } }
+@keyframes dt-fade { from { opacity: 0; } }
+
+/* Match PIN_MEDIA in lib/pin.ts. The numbers 800 (perspective), 350 (start) and the fog sums repeat DoorTunnel.tsx. */
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  .dt { display: block; background: var(--bg); }
+  /* The heading sits above the pinned stage and scrolls away, so it never crosses a photo. */
+  .dt-head { display: grid; grid-template-columns: 7fr 5fr; column-gap: clamp(24px, 5vw, 80px); align-items: end; padding: 0 var(--m) 40px; }
+  .dt-head p { max-width: 36ch; color: var(--muted); }
+
+  .dt-pin { height: calc(100svh + 2400px); }   /* 2400px of scroll walks the whole corridor */
+  .dt-stage { --bar: 64px; --vh: calc(100svh - var(--bar)); position: sticky; top: 0; height: 100svh; overflow: hidden; }
+
+  /* The vanishing point (--vx, --vy) leans towards the pointer. */
+  .dt-view { position: relative; height: var(--vh); overflow: hidden; background: var(--bg); perspective: 800px; perspective-origin: var(--vx, 50%) var(--vy, 50%); cursor: grab; user-select: none; -webkit-user-select: none; }
+  .dt-world { position: absolute; inset: 0; transform-style: preserve-3d; transform: translateZ(350px); will-change: transform; }
+  .dt-ch { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
+
+  /* Before the script runs, the fog is worked out from depth alone. */
+  .dt-pic, .dt-rib { position: absolute; opacity: calc((3750 - var(--z)) / 900); }
+  .dt-rib { inset: 0; border: 2px solid color-mix(in srgb, var(--ink) 9%, transparent); pointer-events: none; transform: translateZ(calc(var(--z) * -1px)); }
+
+  /* Each photo is hinged on its near edge and swung flat against its surface, running away from you.
+     No photo runs deeper than 680px, so it is off screen before it reaches the eye. */
+  .dt-pic { padding: 0; border: 0; background: var(--surface); cursor: pointer; pointer-events: auto; }
+  .dt-pic img { width: 100%; height: 100%; max-width: none; object-fit: cover; transition: filter 0.3s; }
+  .dt-pic:hover img, .dt-pic:focus-visible img { filter: brightness(1.07) contrast(1.03); }
+  .dt-pic[data-side="left"], .dt-pic[data-side="right"] { top: 50%; height: calc(var(--vh) * 0.72); width: min(calc(var(--vh) * 0.72 * var(--ar)), 680px); }
+  .dt-pic[data-side="floor"], .dt-pic[data-side="ceil"] { --w: min(58vw, 900px); left: 50%; width: var(--w); height: min(calc(var(--w) / var(--ar)), 680px); }
+  .dt-pic[data-side="left"] { left: 0; transform-origin: 0 50%; transform: translate3d(0, -50%, calc(var(--z) * -1px)) rotateY(90deg); }
+  .dt-pic[data-side="right"] { right: 0; transform-origin: 100% 50%; transform: translate3d(0, -50%, calc(var(--z) * -1px)) rotateY(-90deg); }
+  .dt-pic[data-side="floor"] { bottom: 0; transform-origin: 50% 100%; transform: translate3d(-50%, 0, calc(var(--z) * -1px)) rotateX(90deg); }
+  .dt-pic[data-side="ceil"] { top: 0; transform-origin: 50% 0; transform: translate3d(-50%, 0, calc(var(--z) * -1px)) rotateX(-90deg); }
+
+  /* Chapter names: flat, above the corridor, scaled about the vanishing point to the size they would have at their depth. */
+  .dt-names { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+  .dt-names h3 { position: absolute; inset: 0; display: grid; place-items: center; padding-inline: 4vw; text-align: center; font-size: min(13vw, 28svh); line-height: 0.86; letter-spacing: -0.05em;
+    transform-origin: var(--vx, 50%) var(--vy, 50%); transform: scale(calc(800 / (450 + var(--z)))); opacity: calc((870 - var(--z)) / 140); will-change: transform, opacity; }
+
+  /* Chapters, the name of the photo under the pointer, and the count, on their own ground below the corridor. */
+  .dt-bar { height: var(--bar); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 24px; padding-inline: var(--m); background: var(--surface); }
+  .dt-bar nav { display: flex; gap: 20px; }
+  .dt-bar nav button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: var(--step-small); white-space: nowrap; cursor: pointer; transition: color 0.2s; }
+  .dt-bar nav button:hover, .dt-bar nav button[aria-current] { color: var(--ink); }
+  .dt-bar nav button[aria-current] { text-decoration: underline; text-underline-offset: 0.4em; text-decoration-thickness: 1px; }
+  .dt-label { font-size: var(--step-small); white-space: nowrap; }
+  .dt-count { justify-self: end; font: 500 var(--step-lead) / 1 var(--display); font-variant-numeric: tabular-nums; }
+  .dt-count span:not(.sr) { display: inline-block; overflow: hidden; vertical-align: bottom; }
+  .dt-count b { display: inline-block; font-weight: inherit; animation: dt-roll 0.45s var(--ease); }
+
+  .dt-card[open] { animation: dt-fly 0.7s var(--ease) backwards; }
+  .dt-card[open]::backdrop { animation: dt-fade 0.5s backwards; }
+}

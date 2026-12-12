@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import InkWord from "@/components/InkWord";
 import LoopVideo from "@/components/LoopVideo";
 import Motion from "@/components/Motion";
 import SiteFooter from "@/components/SiteFooter";
@@ -37,6 +38,7 @@ export default function About() {
 
       <main>
         <header className="a-hero">
+          <InkWord />
           <div className="wrap">
             <h1 className="rise in">German engineered.<br />Bharat made.</h1>
             <p className="rise hero-in" style={{ ["--d" as string]: "250ms" }}>Wesmarc puts the door, the frame and the hardware into one system, built with European machinery in our own factory in Bommasandra, Bengaluru.</p>

@@ -1,0 +1,40 @@
+/* DoorWord: the word DOORS with a door photo inside each letter. Tokens come from globals.css. */
+.dw { position: relative; --dw-p: 0; --dw-s: 1; --dw-mx: 0; --dw-my: 0; }
+/* overflow: the scaled word must not add scroll height or width. */
+.dw-stage { overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(8px, 1.4vw, 18px); padding: clamp(104px, 13vw, 190px) var(--m) 0; }
+.dw-window { min-width: 0; pointer-events: none; }
+/* Caption, then the page's h1: always in flow, always visible. */
+.dw-foot { display: grid; gap: clamp(28px, 5vw, 56px); }
+
+.dw-word { position: relative; display: block; font: 600 min(23vw, 46svh) / 1 var(--display); font-variation-settings: "opsz" 18; /* sturdier hairlines: more door per letter */
+  letter-spacing: -0.02em; white-space: nowrap; user-select: none; pointer-events: none; }
+/* Zero-width ruler from the baseline to the cap height: its middle is the middle of the O's counter. */
+.dw-capline { display: inline-block; width: 0; height: 0.7em; height: 1cap; vertical-align: baseline; }
+
+.dw-l { display: inline-grid; }
+/* background-clip: text stays vector-sharp at any scale. The padding lets serifs that overhang the box keep their fill. */
+.dw-f { grid-area: 1 / 1; padding: 0 0.05em; margin: 0 -0.05em; color: transparent;
+  background: var(--veneer) no-repeat; background-size: var(--w) auto;
+  background-position: calc(var(--x) + var(--dw-mx) * var(--k) * 1px) calc(var(--y) + var(--dw-my) * var(--k) * 1px);
+  -webkit-background-clip: text; background-clip: text; }
+.dw-in { animation: dw-wipe 0.9s var(--ease) calc(var(--i) * 110ms) both; }
+@keyframes dw-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+
+.dw-cap { display: flex; align-items: baseline; gap: 12px; font-size: var(--step-small); color: var(--muted); }
+.dw-cap b { font: 500 var(--step-lead) / 1.2 var(--display); color: var(--ink); animation: dw-name 0.7s var(--ease) both; }
+@keyframes dw-name { from { opacity: 0; transform: translateY(0.4em); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .dw-in, .dw-cap b { animation: none; }
+}
+
+/* Wide screens: the stage pins; scroll (--dw-p 0..1, --dw-s the scale) flies through the middle O. The zoom is clipped to
+   the word's own window, so it never reaches the h1 below it. Match PIN_MEDIA in lib/pin.ts. */
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  .dw { height: 200svh; }
+  .dw-stage { position: sticky; top: 0; height: 100svh; grid-template-rows: minmax(0, 1fr) auto; gap: clamp(16px, 2.4vw, 32px); padding: 72px var(--m) clamp(28px, 4vw, 56px); }
+  .dw-window { overflow: hidden; display: grid; place-items: center; margin-inline: calc(var(--m) * -1); opacity: calc((1 - var(--dw-p)) * 6); }
+  .dw-word { transform: scale(var(--dw-s)); }
+  .dw-foot { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  .dw-cap { order: 2; }
+}

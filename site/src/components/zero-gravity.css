@@ -1,0 +1,67 @@
+/* Zero-gravity stage (ZeroGravity.tsx). Each piece sits at its home through --x / --y; the script only adds an offset on top. */
+.zg { position: relative; isolation: isolate; height: clamp(600px, 86svh, 900px); perspective: 1400px; --zg-u: clamp(84px, 8.5vw, 136px);
+  --zg-edge: 0; --zg-lift: 0 24px 48px rgba(42, 30, 22, 0.2); }
+.zg-trail { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+
+.zg-piece {
+  position: absolute; left: var(--x); top: var(--y);
+  transform: translate(-50%, -50%) rotate(var(--rot));
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+.zg-piece img { display: block; width: 100%; height: auto; -webkit-user-drag: none; }
+.zg-piece.is-held { z-index: 20 !important; cursor: grabbing; }
+.zg-piece.is-held * { cursor: grabbing; }
+/* Flat at rest, separated by a hairline. A piece casts a shadow only while it is picked up or hovered. */
+.zg-swatch button, .zg-detail img, .zg-card { transition: box-shadow 0.3s var(--ease); }
+.zg-card.is-held, .zg-swatch.is-held > button, .zg-detail.is-held > img { box-shadow: var(--zg-lift); }
+@media (hover: hover) { .zg-card:hover, .zg-swatch:hover > button, .zg-detail:hover > img { box-shadow: var(--zg-lift); } }
+
+/* The h1 stays unpositioned so its words keep the stage as their frame; its own box covers the top-left, where "Sixteen" sits, so it has a size and nothing lies over its centre. */
+.zg-title { width: 44%; height: 48%; margin: 0; font: 500 clamp(4.5rem, 11vw, 11rem) / 0.85 var(--display); pointer-events: none; }
+.zg-title > * { pointer-events: auto; }
+.zg-word { font: 500 clamp(4.5rem, 11vw, 11rem) / 0.85 var(--display); letter-spacing: -0.045em; color: var(--ink); white-space: nowrap; }
+
+.zg-door { height: 74%; aspect-ratio: 348 / 838; filter: drop-shadow(0 40px 50px rgba(42, 30, 22, 0.22)); }
+.zg-door img { height: 100%; border-radius: 2px; }
+
+.zg-swatch { width: calc(var(--zg-u) * (0.75 + var(--depth) * 0.5)); }
+.zg-swatch button {
+  display: block; width: 100%; padding: 6px 6px 0; border: var(--zg-edge); border-radius: 12px; cursor: pointer;
+  background: var(--white); color: var(--ink); text-align: left; font: 400 13px / 1.25 var(--text);
+}
+.zg-swatch button img { aspect-ratio: 5 / 6; object-fit: cover; border-radius: 8px; }
+.zg-swatch button span { display: block; padding: 7px 2px 8px; }
+.zg-swatch button[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 3px; }
+.zg-swatch button[aria-pressed="true"] span { font-weight: 500; }
+.zg-swatch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.zg-detail { width: calc(var(--zg-u) * 1.45); }
+.zg-detail img { aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; border: var(--zg-edge); }
+
+.zg-card {
+  width: max-content; max-width: 220px; padding: 14px 18px 16px; border-radius: 14px;
+  background: var(--white); color: var(--ink); border: var(--zg-edge);
+  display: grid; gap: 6px; font: 400 var(--step-small) / 1.3 var(--text);
+}
+.zg-card b { font: 500 var(--step-lead) / 1.15 var(--display); margin-bottom: 4px; }
+.zg-card a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.zg-card a:hover { color: var(--accent); }
+.zg-card a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Motion is opt-in. With reduced motion none of this applies, the script stays off and the stage is a still composition. */
+@media (prefers-reduced-motion: no-preference) {
+  .zg-piece { touch-action: none; cursor: grab; will-change: transform; }
+  .zg-swatch button { cursor: grab; }
+  .zg-door img { animation: zg-swap 0.5s var(--ease) both; }
+}
+@keyframes zg-swap { from { opacity: 0.35; } }
+
+/* Phone: the door, four swatches, the words and the card. */
+@media (max-width: 760px) {
+  .zg { height: 660px; --zg-u: 72px; }
+  .zg-piece { left: var(--mx); top: var(--my); }
+  .zg-desk { display: none; }
+  .zg-word { font-size: 22vw; }
+  .zg-door { height: 48%; }
+  .zg-card { padding: 12px 16px 14px; }
+}

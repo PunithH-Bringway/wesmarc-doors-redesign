@@ -70,6 +70,13 @@ Several files look like other companies' or third-party images, not Wesmarc's ow
   - **Checked live:** the toggle-on view now has 0 text below WCAG AA on the pages checked (Home, Veneers, Products, Technology). The normal (toggle-off) design is unchanged.
   - **Open, for Wesmarc to decide:** the site's own design is already dark, so the "dark mode" switch actually shows a *light* version. Either relabel it, or disable it (DarkMySite → Control → "Enable Frontend Dark Mode Switch").
 
+- **2026-12-11, Gallery heading:** "Our Door Renders" → "Our Door Collection" (Elementor, page 1454). Published and checked live.
+
+- **2026-12-11, Home banners (#5):** all 3 slides remade with the same headlines and copy, text about 30% smaller. Rendered as flat JPEGs (1920×914 desktop, 768×900 mobile), uploaded by hand, media IDs 14299–14304, in `assets-inbox/web/banners/home-2026/`.
+  - Slide 1: `wnetrze…E1` walnut door, which Wesmarc had already put on slide 1 (rights still unconfirmed). Slide 2: walnut entrance `…stained_walnut_finish_RT`. Slide 3: `G4 Top panel glass`.
+  - Smart Slider #3 (desktop) slides 13–15 and #4 (mobile) slides 10–12 now point at `2026/12/desktop-N-2026.jpg` and `mobile-N-2026.jpg`. The old PNGs stay in `uploads/slider3/` and `slider4/` for rollback.
+  - Mobile v1 put the text under the KNOW MORE layer (y 592–647 in image px). `mobile-N-2026b.jpg` (media IDs 14305–14307) moves the text to y 300–540. It is now on slides 10–12 and checked live at 375 px: the button sits below the text.
+
 ## Caching: why a change may not show at once
 The site sits behind the **Sucuri** firewall and CDN (`server: Sucuri/Cloudproxy`, `x-sucuri-cache: HIT`). Sucuri serves its own copy of each page until that copy expires. The LiteSpeed Cache plugin is installed but inactive: its own notice says the server isn't LiteSpeed. To show a change at once, clear the page in the Sucuri dashboard (Performance → Clear cache, then enter the path, e.g. `/partners/`). That needs Wesmarc's Sucuri login. Otherwise it appears when the cached copy expires.
 

@@ -1,5 +1,6 @@
 /* /doors/ page. Nav, buttons, visit and footer come from entrance.css via .p-entrance. */
-.p-doors .d-hero { padding-top: clamp(120px, 13vw, 190px); padding-bottom: clamp(72px, 9vw, 140px); display: grid; gap: clamp(40px, 5vw, 80px); }
+/* The top padding lives in DoorWord (door-word.css), which fills the hero edge to edge. */
+.p-doors .d-hero { padding-bottom: clamp(72px, 9vw, 140px); display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(40px, 5vw, 80px); }
 .p-doors .d-hero h1 { font-size: clamp(3rem, 0.5rem + 8vw, 9rem); letter-spacing: -0.045em; line-height: 0.88; }
 
 /* The four doors standing side by side, each a link to its section. */
@@ -43,7 +44,7 @@
 .p-doors .d-copy .btn { margin-top: 36px; }
 
 @media (max-width: 900px) {
-  .p-doors .d-hero, .p-doors .d-pin { grid-template-columns: 1fr; }
+  .p-doors .d-pin { grid-template-columns: 1fr; }
   .p-doors .d-row:nth-of-type(even) .d-stage { order: 0; }
   .p-doors .d-door { height: min(58svh, 520px); }
 }
