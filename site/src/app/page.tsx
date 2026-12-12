@@ -4,7 +4,9 @@ import LoopVideo from "@/components/LoopVideo";
 import type { CSSProperties } from "react";
 import DoorTabs from "@/components/DoorTabs";
 import HeroRoom from "@/components/HeroRoom";
+import NameDoor from "@/components/NameDoor";
 import QuietDoor from "@/components/QuietDoor";
+import RoomArc from "@/components/RoomArc";
 import Motion from "@/components/Motion";
 import WallSlider from "@/components/WallSlider";
 import { asset } from "@/lib/asset";
@@ -18,13 +20,6 @@ const STATS = [
   ["2,00,000", "Opening cycles each hinge and cylinder is tested to."],
   ["60 min", "To fit a door and its frame on site, with no dust."],
   ["2,00,000", "Square feet of automated factory in Bommasandra, Bengaluru."],
-];
-
-// Wesmarc's own renders (Dec 2026). Settings, not named projects, until the client sends real ones.
-const PROJECTS = [
-  { cls: "p1", img: "proj-1.webp", w: 1200, h: 1500, alt: "A Universal door in Amber Lux Rosewood in a family living room", t: "Family living room", s: "A Universal door in Amber Lux Rosewood, the warmest of the new TDF decors." },
-  { cls: "p2", img: "proj-2.webp", w: 1600, h: 1200, alt: "Offset double doors along a hospital corridor", t: "Hospital corridor", s: "Offset double doors, wide enough for beds and trolleys, sealed for quiet wards." },
-  { cls: "p3", img: "proj-3.webp", w: 1600, h: 1200, alt: "A glazed door in White Ash in a home gym", t: "Home gym", s: "A glazed door in White Ash, between the gym and the garden." },
 ];
 
 export default function Home() {
@@ -128,18 +123,10 @@ export default function Home() {
 
         <section className="work" aria-labelledby="work-h">
           <div className="top"><h2 id="work-h" className="rise">In every room</h2><Link className="link" href="/projects/">See every room</Link></div>
-          <div className="projects">
-            {PROJECTS.map((p, k) => (
-              <figure key={p.cls} className={`${p.cls} rise`} style={d(k * 80)}>
-                <div className="ph">
-                  <Image src={`${IMG}/${p.img}`} width={p.w} height={p.h} alt={p.alt}
-                    sizes={k === 0 ? "(max-width: 760px) 100vw, 58vw" : "(max-width: 760px) 100vw, 33vw"} />
-                </div>
-                <figcaption><b>{p.t}</b><span>{p.s}</span></figcaption>
-              </figure>
-            ))}
-          </div>
+          <RoomArc />
         </section>
+
+        <NameDoor />
 
         <section className="contact" id="studio" aria-labelledby="contact-h">
           <h2 id="contact-h" className="sr">Visit the studio</h2>

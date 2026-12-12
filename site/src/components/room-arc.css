@@ -1,0 +1,64 @@
+/* RoomArc: room photos as a fan of prints on wide screens, a tilted two-column grid on phones.
+   --i is a card's place from the centre (-3.5 … 3.5), --p how far the fan is open (0 pile, 1 arc; RoomArc.tsx drives it). */
+.ra-list { --p: 1; list-style: none; margin: 0; padding: 0; }
+.ra-card { position: relative; display: block; width: 100%; padding: 6px; border: 0; border-radius: 0; background: var(--bg); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.ra-card img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.ra-card span { display: block; font-size: var(--step-small); line-height: 1.25; }
+
+/* The opened card */
+.ra-dialog { width: min(92vw, 960px); max-width: none; max-height: 92svh; margin: auto; padding: 0; border: 0; background: var(--bg); color: var(--ink); overflow: auto; overscroll-behavior: contain; box-shadow: 0 40px 80px -30px color-mix(in srgb, var(--ink) 60%, transparent); }
+.ra-dialog::backdrop { background: color-mix(in srgb, var(--walnut) 60%, transparent); }
+.ra-dialog-in { position: relative; display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); align-items: end; }
+.ra-dialog-in > img { width: 100%; height: auto; max-height: 92svh; object-fit: contain; background: var(--surface); }
+.ra-dialog-in > div { padding: clamp(20px, 3vw, 36px); }
+.ra-dialog h3 { font-size: var(--step-lead); line-height: 1.05; }
+.ra-dialog h3 + p { margin-top: 12px; color: var(--muted); }
+.ra-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 24px; }
+.ra-dialog-x { position: absolute; top: 0; right: 0; z-index: 1; min-height: 44px; padding: 0 16px; border: 0; background: var(--bg); color: inherit; font: inherit; font-size: var(--step-small); cursor: pointer; }
+
+/* Wide: the arc. --u keeps the whole fan inside 94vw and 58svh. */
+@media (min-width: 761px) {
+  .ra-list { --u: min(1vw, 2svh); position: relative; height: calc(29 * var(--u)); }
+  .ra-list li {
+    position: absolute; top: 0; left: 50%; width: calc(16 * var(--u)); margin-left: calc(-8 * var(--u)); z-index: var(--z);
+    transform:
+      translate(calc(var(--i) * var(--p) * 10.8 * var(--u)), calc((var(--i) * var(--i) * var(--p) * 0.85 + (1 - var(--p)) * 5) * var(--u)))
+      rotate(calc(var(--i) * (1deg + var(--p) * 2.4deg)));
+  }
+  /* Hover on the li, which stays put, so the lifting card cannot slip out from under the pointer. */
+  .ra-list li:hover, .ra-list li:focus-within { z-index: 20; }
+  .ra-list li:hover .ra-card, .ra-card:focus-visible { box-shadow: 0 24px 48px -20px color-mix(in srgb, var(--ink) 55%, transparent); }
+  .ra-card span { position: absolute; left: 0; right: 0; top: 100%; padding: 2px 6px 8px; background: var(--bg); opacity: 0; }
+  .ra-list li:hover .ra-card span, .ra-card:focus-visible span { opacity: 1; }
+}
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  .ra-card { transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease); }
+  .ra-card span { transition: opacity 0.3s; }
+  .ra-list li:hover .ra-card, .ra-card:focus-visible { transform: translateY(calc(-1.6 * var(--u))) rotate(calc(var(--i) * var(--p) * -1.7deg)) scale(1.08); }
+}
+/* Same query as PIN_MEDIA in src/lib/pin.ts: the section pins for half a screen of scroll while the fan opens. */
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  .ra { height: 150svh; }
+  .ra-stick { position: sticky; top: 0; height: 100svh; display: grid; align-content: center; }
+}
+
+/* Phone: a tilted grid, captions always on. The side padding keeps a tilted corner and its caption off the screen edge. */
+@media (max-width: 760px) {
+  .ra-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; padding: 0 12px 24px; }
+  .ra-list li { transform: rotate(-2.5deg); }
+  .ra-list li:nth-child(even) { transform: rotate(2.5deg); margin-top: 24px; margin-bottom: -24px; }
+  .ra-card span { padding: 8px 2px 4px; }
+  .ra-dialog-in { grid-template-columns: minmax(0, 1fr); }
+  .ra-dialog-in > img { max-height: 60svh; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .ra-list li { transition: transform 0.9s var(--ease); }
+  .ra-list li.in { transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ra-dialog[open] { animation: ra-rise 0.5s var(--ease) backwards; }
+  .ra-dialog[open]::backdrop { animation: ra-fade 0.4s backwards; }
+}
+@keyframes ra-rise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes ra-fade { from { opacity: 0; } }
